@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+    <title>Bharat — Your AI Best Friend & Career Coach 🌸</title>
+    <meta name="description"
+        content="Bharat: AI-powered personal assistant, life coach & career accelerator for aspiring Product Managers">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --pink-800: #9d174d;
+            --pink-900: #831843;
+            --rose-500: #f43f5e;
+            --fuchsia-500: #d946ef;
+            --bg: #0f0714;
+            --bg2: #1a0d24;
+            --bg3: #251438;
+            --bg4: #301a4a;
+            --card: rgba(236, 72, 153, .06);
+            --card-border: rgba(236, 72, 153, .15);
+            --glass: rgba(255, 255, 255, .04);
+            --glass2: rgba(255, 255, 255, .08);
+            --text: #fce7f3;
+            --text2: #f9a8d4;
+            --text3: #d4a0c0;
+            --text-dim: rgba(252, 231, 243, .5);
+            --grad1: linear-gradient(135deg, #ec4899, #d946ef);
+            --grad2: linear-gradient(135deg, #f472b6, #ec4899);
+            --grad3: linear-gradient(135deg, #be185d, #ec4899, #d946ef);
+            --shadow: 0 8px 32px rgba(236, 72, 153, .15);
+            --shadow2: 0 4px 16px rgba(0, 0, 0, .3);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+            --nav-h: 70px;
+            --transition: all .3s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            background-image: radial-gradient(ellipse at 20% 50%, rgba(190, 24, 93, .1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(217, 70, 239, .08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(244, 114, 182, .06) 0%, transparent 50%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--pink-600);
+            border-radius: 4px;
+        }
+
+        .app {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 16px calc(var(--nav-h) + 16px);
+            scroll-behavior: smooth;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn .4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.05)
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0
+            }
+
+            100% {
+                background-position: 200% 0
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-6px)
+            }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes ringPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(236, 72, 153, .4)
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(236, 72, 153, 0)
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(236, 72, 153, 0)
+            }
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 8px rgba(236, 72, 153, .5))
+            }
+
+            50% {
+                filter: drop-shadow(0 0 16px rgba(236, 72, 153, .8))
+            }
+        }
+
+        /* ONBOARDING */
+        #onboarding {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: radial-gradient(ellipse at 50% 30%, rgba(190, 24, 93, .15) 0%, transparent 60%);
+        }
+
+        #onboarding.hidden {
+            display: none;
+        }
+
+        .onboard-card {
+            width: min(420px, 92vw);
+            padding: 36px 28px;
+            background: var(--bg2);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            text-align: center;
+            animation: slideUp .6s ease;
+        }
+
+        .onboard-card .logo {
+            font-size: 52px;
+            margin-bottom: 8px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .onboard-card h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--grad1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .onboard-card p.sub {
+            color: var(--text3);
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .ob-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .ob-group label {
+            font-size: 12px;
+            color: var(--text2);
+            font-weight: 500;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .ob-group input,
+        .ob-group select {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--glass2);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'Poppins';
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .ob-group input:focus {
+            border-color: var(--pink-500);
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, .15);
+        }
+
+        .ob-group .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .ob-group .row input {
+            flex: 1;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: 'Poppins';
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--grad1);
+            color: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(236, 72, 153, .25);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+            border-radius: var(--radius-xs);
+        }
+
+        .btn-ghost {
+            background: var(--glass2);
+            color: var(--text);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-ghost:hover {
+            background: var(--glass);
+            border-color: var(--pink-500);
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-h);
+            background: rgba(15, 7, 20, .92);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            padding: 0 4px;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 6px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 10px;
+            color: var(--text-dim);
+            min-width: 52px;
+        }
+
+        .nav-item.active {
+            color: var(--pink-400);
+        }
+
+        .nav-item.active .nav-icon {
+            background: var(--grad1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-item .nav-icon {
+            font-size: 22px;
+            transition: var(--transition);
+        }
+
+        .nav-item:active {
+            transform: scale(.92);
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 14px;
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: rgba(236, 72, 153, .25);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .card-subtitle {
+            font-size: 11px;
+            color: var(--text3);
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title span {
+            font-size: 26px;
+        }
+
+        /* PROGRESS RING */
+        .progress-ring {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring .ring-bg {
+            stroke: var(--glass2);
+            fill: none;
+        }
+
+        .progress-ring .ring-fg {
+            fill: none;
+            stroke-linecap: round;
+            transition: stroke-dashoffset .6s ease;
+        }
+
+        .progress-ring .ring-label {
+            position: absolute;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* DASHBOARD */
+        .dash-greeting {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .dash-sub {
+            font-size: 13px;
+            color: var(--text3);
+            margin-bottom: 20px;
+        }
+
+        .dash-time {
+            font-size: 42px;
+            font-weight: 800;
+            background: var(--grad1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .dash-next {
+            font-size: 12px;
+            color: var(--text2);
+            margin-bottom: 20px;
+        }
+
+        .dash-msg {
+            background: linear-gradient(135deg, rgba(236, 72, 153, .1), rgba(217, 70, 239, .08));
+            border: 1px solid rgba(236, 72, 153, .2);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            line-height: 1.6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dash-msg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--grad1);
+        }
+
+        .streak-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .streak-item {
+            text-align: center;
+            padding: 12px 6px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+        }
+
+        .streak-item .s-num {
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--grad1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .streak-item .s-label {
+            font-size: 9px;
+            color: var(--text3);
+            margin-top: 2px;
+        }
+
+        .progress-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .top3 {
+            margin-bottom: 18px;
+        }
+
+        .top3 h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .top3-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .top3-item:hover {
+            border-color: var(--pink-500);
+        }
+
+        .top3-item .check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--pink-400);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+            font-size: 12px;
+        }
+
+        .top3-item.done .check {
+            background: var(--grad1);
+            border-color: transparent;
+        }
+
+        .top3-item.done .t3-text {
+            text-decoration: line-through;
+            opacity: .5;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .quick-btn {
+            padding: 14px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .quick-btn:hover {
+            border-color: var(--pink-500);
+            background: rgba(236, 72, 153, .08);
+        }
+
+        .quick-btn .qb-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        /* SCHEDULE */
+        .time-block {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .time-block:hover {
+            border-color: var(--pink-400);
+        }
+
+        .time-block.now {
+            border-color: var(--pink-500);
+            background: rgba(236, 72, 153, .1);
+            animation: ringPulse 2s infinite;
+        }
+
+        .time-block.past {
+            opacity: .5;
+        }
+
+        .tb-time {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--pink-400);
+            min-width: 55px;
+            padding-top: 2px;
+        }
+
+        .tb-info {
+            flex: 1;
+        }
+
+        .tb-title {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .tb-desc {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 2px;
+        }
+
+        .tb-icon {
+            font-size: 20px;
+        }
+
+        /* JOURNAL */
+        .journal-prompt {
+            margin-bottom: 14px;
+        }
+
+        .journal-prompt label {
+            font-size: 12px;
+            color: var(--text2);
+            font-weight: 500;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .journal-prompt textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--glass2);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'Poppins';
+            font-size: 13px;
+            resize: vertical;
+            min-height: 60px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .journal-prompt textarea:focus {
+            border-color: var(--pink-500);
+        }
+
+        .journal-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .cal-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cal-cell.has-entry {
+            background: rgba(236, 72, 153, .2);
+            color: var(--pink-300);
+        }
+
+        .cal-cell.today {
+            border: 1px solid var(--pink-500);
+        }
+
+        /* TASKS */
+        .task-cats {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .task-cat {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .task-cat.active {
+            background: var(--grad1);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        .task-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .task-input-row input {
+            flex: 1;
+            padding: 10px 14px;
+            background: var(--glass2);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'Poppins';
+            font-size: 13px;
+            outline: none;
+        }
+
+        .task-input-row input:focus {
+            border-color: var(--pink-500);
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .task-item.done {
+            opacity: .5;
+        }
+
+        .task-item.done .task-text {
+            text-decoration: line-through;
+        }
+
+        .task-item .check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--pink-400);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 12px;
+            transition: var(--transition);
+        }
+
+        .task-item.done .check {
+            background: var(--grad1);
+            border-color: transparent;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 13px;
+        }
+
+        .task-cat-badge {
+            font-size: 9px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(236, 72, 153, .15);
+            color: var(--pink-300);
+        }
+
+        .task-del {
+            cursor: pointer;
+            opacity: .4;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .task-del:hover {
+            opacity: 1;
+            color: var(--rose-500);
+        }
+
+        .overdue-nudge {
+            background: rgba(244, 63, 94, .1);
+            border: 1px solid rgba(244, 63, 94, .3);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-bottom: 14px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* VOICE */
+        .voice-fab {
+            position: fixed;
+            bottom: calc(var(--nav-h) + 16px);
+            right: 16px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--grad1);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99;
+            font-size: 22px;
+            transition: var(--transition);
+            border: none;
+            color: #fff;
+        }
+
+        .voice-fab:hover {
+            transform: scale(1.1);
+        }
+
+        .voice-fab.listening {
+            animation: ringPulse 1s infinite;
+        }
+
+        .voice-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, .7);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .voice-modal.show {
+            display: flex;
+        }
+
+        .voice-content {
+            width: min(360px, 90vw);
+            padding: 32px;
+            background: var(--bg2);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .voice-waves {
+            font-size: 48px;
+            margin: 16px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        .voice-text {
+            font-size: 14px;
+            color: var(--text2);
+            min-height: 40px;
+            margin: 12px 0;
+        }
+
+        /* PREP / TRACKER SECTIONS */
+        .tracker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .tracker-card {
+            padding: 14px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tracker-card:hover {
+            border-color: var(--pink-500);
+        }
+
+        .tracker-card .tc-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .tracker-card .tc-title {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tracker-card .tc-sub {
+            font-size: 10px;
+            color: var(--text3);
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 14px;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+        }
+
+        .stat-num {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--grad1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--text3);
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            background: rgba(0, 0, 0, .6);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            background: var(--bg2);
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 24px;
+            overflow-y: auto;
+            animation: slideUp .3s ease;
+        }
+
+        .modal-sheet .modal-handle {
+            width: 40px;
+            height: 4px;
+            background: var(--glass2);
+            border-radius: 4px;
+            margin: 0 auto 16px;
+        }
+
+        .modal-sheet h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        /* HEALTH */
+        .water-glasses {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .water-glass {
+            width: 36px;
+            height: 44px;
+            border: 2px solid var(--pink-400);
+            border-radius: 0 0 8px 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            transition: var(--transition);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .water-glass.filled {
+            background: linear-gradient(to top, rgba(96, 165, 250, .6), rgba(236, 72, 153, .3));
+        }
+
+        .mood-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .mood-btn {
+            font-size: 28px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 12px;
+            background: var(--glass);
+            border: 1px solid transparent;
+        }
+
+        .mood-btn.selected {
+            border-color: var(--pink-500);
+            background: rgba(236, 72, 153, .15);
+            transform: scale(1.15);
+        }
+
+        /* CONFETTI */
+        .confetti-container {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti-fall 3s ease-in forwards;
+        }
+
+        /* TABS */
+        .tab-bar {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .tab-item {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            background: var(--glass);
+            border: 1px solid var(--card-border);
+            transition: var(--transition);
+        }
+
+        .tab-item.active {
+            background: var(--grad1);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        /* TOGGLE */
+        .toggle {
+            width: 44px;
+            height: 24px;
+            border-radius: 12px;
+            background: var(--glass2);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .toggle.on {
+            background: var(--pink-500);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            top: 3px;
+            left: 3px;
+            transition: var(--transition);
+        }
+
+        .toggle.on::after {
+            left: 23px;
+        }
+
+        /* SCORE BAR */
+        .score-bar {
+            height: 8px;
+            background: var(--glass2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: var(--grad1);
+            border-radius: 4px;
+            transition: width .6s ease;
+        }
+
+        /* RESPONSIVE */
+        @media(min-width:768px) {
+            .main-content {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .bottom-nav {
+                max-width: 600px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-radius: 20px 20px 0 0;
+            }
+
+            .streak-row,
+            .progress-row {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ONBOARDING -->
+    <div id="onboarding">
+        <div class="onboard-card">
+            <div class="logo">🌸</div>
+            <h1>Meet Bharat</h1>
+            <p class="sub">Your AI best friend, career coach & hype girl 💅</p>
+            <div id="ob-steps">
+                <div class="ob-step" data-step="1">
+                    <div class="ob-group"><label>What's your name, babes? ✨</label><input type="text" id="ob-name"
+                            placeholder="Your beautiful name"></div>
+                    <div class="ob-group"><label>Email 📧</label><input type="email" id="ob-email"
+                            placeholder="you@email.com"></div>
+                    <div class="ob-group"><label>LinkedIn URL 💼</label><input type="url" id="ob-linkedin"
+                            placeholder="https://linkedin.com/in/you"></div>
+                    <div class="ob-group"><label>Medium Username ✍️</label><input type="text" id="ob-medium"
+                            placeholder="@yourmedium"></div>
+                    <div class="ob-group"><label>Wake & Sleep Time ⏰</label>
+                        <div class="row"><input type="time" id="ob-wake" value="05:30"><input type="time" id="ob-sleep"
+                                value="22:30"></div>
+                    </div>
+                    <button class="btn btn-primary btn-full" onclick="completeOnboarding()">Let's Go, Bharat!
+                        🚀</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP -->
+    <div class="app" id="app" style="display:none;">
+        <div class="main-content" id="main-content">
+
+            <!-- DASHBOARD -->
+            <div class="section active" id="sec-dashboard">
+                <div class="dash-greeting" id="dash-greet">Hey babes! 🌸</div>
+                <div class="dash-sub" id="dash-sub">Let's crush it today</div>
+                <div class="dash-time" id="dash-time">00:00</div>
+                <div class="dash-next" id="dash-next">⏳ Next: Loading...</div>
+                <div class="dash-msg" id="dash-msg">Loading Bharat's message...</div>
+                <div class="streak-row" id="dash-streaks">
+                    <div class="streak-item">
+                        <div class="s-num" id="str-journal">0</div>
+                        <div class="s-label">Journal</div>
+                    </div>
+                    <div class="streak-item">
+                        <div class="s-num" id="str-blog">0</div>
+                        <div class="s-label">Blog</div>
+                    </div>
+                    <div class="streak-item">
+                        <div class="s-num" id="str-interview">0</div>
+                        <div class="s-label">Interview</div>
+                    </div>
+                    <div class="streak-item">
+                        <div class="s-num" id="str-network">0</div>
+                        <div class="s-label">Network</div>
+                    </div>
+                </div>
+                <div class="top3" id="dash-top3">
+                    <h3>🎯 Today's Top 3</h3>
+                    <div id="top3-list"></div>
+                    <div style="text-align:center;margin-top:8px;"><button class="btn btn-sm btn-ghost"
+                            onclick="showSection('tasks')">+ Set Priorities</button></div>
+                </div>
+                <div class="progress-row" id="dash-rings"></div>
+                <div class="quick-actions">
+                    <div class="quick-btn" onclick="showSection('journal')">
+                        <div class="qb-icon">📓</div>Journal
+                    </div>
+                    <div class="quick-btn" onclick="showSection('tasks')">
+                        <div class="qb-icon">✅</div>Tasks
+                    </div>
+                    <div class="quick-btn" onclick="showSection('interview')">
+                        <div class="qb-icon">🎤</div>Prep
+                    </div>
+                    <div class="quick-btn" onclick="emailMyDay()">
+                        <div class="qb-icon">📧</div>Email Day
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHEDULE -->
+            <div class="section" id="sec-schedule">
+                <div class="section-title"><span>⏰</span> Today's Schedule</div>
+                <div id="schedule-list"></div>
+            </div>
+
+            <!-- JOURNAL -->
+            <div class="section" id="sec-journal">
+                <div class="section-title"><span>📓</span> Daily Journal</div>
+                <div class="tab-bar">
+                    <div class="tab-item active" onclick="showJournalTab('write')">Write</div>
+                    <div class="tab-item" onclick="showJournalTab('history')">History</div>
+                    <div class="tab-item" onclick="showJournalTab('calendar')">Calendar</div>
+                </div>
+                <div id="journal-write">
+                    <div class="card" style="margin-bottom:14px;text-align:center;">
+                        <div style="font-size:13px;color:var(--text2);">🔥 Journal Streak: <strong
+                                id="journal-streak-display">0 days</strong></div>
+                    </div>
+                    <div class="journal-prompt"><label>🎯 What are your 3 goals for today?</label><textarea id="j-goals"
+                            rows="3"></textarea></div>
+                    <div class="journal-prompt"><label>🙏 What are you grateful for?</label><textarea id="j-grateful"
+                            rows="2"></textarea></div>
+                    <div class="journal-prompt"><label>💪 One thing that scared me today that I did
+                            anyway:</label><textarea id="j-brave" rows="2"></textarea></div>
+                    <div class="journal-prompt"><label>💡 PM insight of the day:</label><textarea id="j-insight"
+                            rows="2"></textarea></div>
+                    <div class="journal-prompt"><label>⭐ Rate your productivity (1–10):</label>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="j-rating"></div>
+                    </div>
+                    <div class="journal-prompt"><label>🌟 What will tomorrow-me thank today-me for?</label><textarea
+                            id="j-tomorrow" rows="2"></textarea></div>
+                    <div style="display:flex;gap:8px;margin-top:8px;">
+                        <button class="btn btn-primary btn-full" onclick="saveJournal()">Save Entry 💕</button>
+                        <button class="btn btn-ghost btn-icon" onclick="startVoiceJournal()"
+                            title="Voice Journal">🎙️</button>
+                    </div>
+                </div>
+                <div id="journal-history" style="display:none;"></div>
+                <div id="journal-calendar" style="display:none;"></div>
+            </div>
+
+            <!-- TASKS -->
+            <div class="section" id="sec-tasks">
+                <div class="section-title"><span>✅</span> Tasks</div>
+                <div class="task-cats" id="task-cats"></div>
+                <div class="task-input-row">
+                    <input type="text" id="task-input" placeholder="Add a new task...">
+                    <button class="btn btn-primary btn-sm" onclick="addTask()">+</button>
+                </div>
+                <div id="overdue-area"></div>
+                <div id="task-list"></div>
+                <div class="card" style="text-align:center;margin-top:14px;">
+                    <div style="font-size:12px;color:var(--text3);">🔥 Goal Streak: <strong id="task-streak">0
+                            days</strong></div>
+                </div>
+            </div>
+
+            <!-- INTERVIEW PREP -->
+            <div class="section" id="sec-interview">
+                <div class="section-title"><span>🎤</span> Interview Prep</div>
+                <div class="tab-bar">
+                    <div class="tab-item active" onclick="showPrepTab('videos')">Videos</div>
+                    <div class="tab-item" onclick="showPrepTab('behavioral')">Behavioral</div>
+                    <div class="tab-item" onclick="showPrepTab('technical')">Technical</div>
+                    <div class="tab-item" onclick="showPrepTab('mock')">Mock</div>
+                </div>
+                <div id="prep-videos">
+                    <div class="task-input-row"><input type="url" id="video-url"
+                            placeholder="Paste YouTube link..."><button class="btn btn-primary btn-sm"
+                            onclick="addVideo()">+</button></div>
+                    <div id="video-list"></div>
+                    <div class="stat-row">
+                        <div class="stat-box">
+                            <div class="stat-num" id="vid-watched">0</div>
+                            <div class="stat-label">Watched</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" id="vid-total">0</div>
+                            <div class="stat-label">Total</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num" id="vid-week">0</div>
+                            <div class="stat-label">This Week</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="prep-behavioral" style="display:none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">🎯 Today's Question</div><button class="btn btn-sm btn-ghost"
+                                onclick="newBehavioralQ()">New</button>
+                        </div>
+                        <p id="daily-bq" style="font-size:14px;line-height:1.6;"></p>
+                        <div style="margin-top:12px;display:flex;gap:8px;"><button class="btn btn-sm btn-primary"
+                                onclick="recordAnswer()">🎙️ Record Answer</button><button class="btn btn-sm btn-ghost"
+                                onclick="playbackAnswer()">▶️ Play Back</button></div>
+                    </div>
+                    <div id="bq-list"></div>
+                </div>
+                <div id="prep-technical" style="display:none;">
+                    <div id="tq-list"></div>
+                </div>
+                <div id="prep-mock" style="display:none;">
+                    <div class="card" style="text-align:center;">
+                        <h3 style="margin-bottom:12px;">Mock Interview Session</h3>
+                        <div id="mock-timer"
+                            style="font-size:48px;font-weight:800;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+                            30:00</div>
+                        <p id="mock-question" style="font-size:14px;color:var(--text2);margin:16px 0;min-height:40px;">
+                        </p>
+                        <div style="display:flex;gap:8px;justify-content:center;">
+                            <button class="btn btn-primary" onclick="startMock()">Start Mock</button>
+                            <button class="btn btn-ghost" onclick="nextMockQ()">Next Q</button>
+                            <button class="btn btn-ghost" onclick="stopMock()">Stop</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUME -->
+            <div class="section" id="sec-resume">
+                <div class="section-title"><span>📄</span> Resume Grind</div>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Resume Strength</div>
+                            <div class="card-subtitle" id="resume-pct">0% complete</div>
+                        </div>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="resume-bar" style="width:0%"></div>
+                    </div>
+                </div>
+                <div id="resume-checklist"></div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px;">🔍 ATS Keyword Scanner</div>
+                    <textarea id="ats-jd" rows="4" placeholder="Paste job description here..."
+                        style="width:100%;padding:10px;background:var(--glass2);border:1px solid var(--card-border);border-radius:var(--radius-sm);color:var(--text);font-family:'Poppins';font-size:12px;resize:vertical;outline:none;"></textarea>
+                    <button class="btn btn-sm btn-primary" style="margin-top:8px;" onclick="scanATS()">Scan
+                        Keywords</button>
+                    <div id="ats-results" style="margin-top:10px;"></div>
+                </div>
+            </div>
+
+            <!-- PORTFOLIO -->
+            <div class="section" id="sec-portfolio">
+                <div class="section-title"><span>🗂️</span> Portfolio Builder</div>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Portfolio Strength</div>
+                            <div class="card-subtitle" id="port-pct">0% complete</div>
+                        </div>
+                        <button class="btn btn-sm btn-primary" onclick="openAddCase()">+ Case Study</button>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="port-bar" style="width:0%"></div>
+                    </div>
+                </div>
+                <div id="case-list"></div>
+            </div>
+
+            <!-- BLOG -->
+            <div class="section" id="sec-blog">
+                <div class="section-title"><span>✍️</span> Medium Blog</div>
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <div class="stat-num" id="blog-total">0</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="blog-pub">0</div>
+                        <div class="stat-label">Published</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="blog-streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Weekly Goal: 1 Blog</div>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="blog-week-bar" style="width:0%"></div>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="openAddBlog()" style="margin-bottom:14px;">+ New
+                    Post</button>
+                <div id="blog-list"></div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px;">💡 Topic Ideas</div>
+                    <div id="blog-ideas"></div>
+                </div>
+            </div>
+
+            <!-- LINKEDIN -->
+            <div class="section" id="sec-linkedin">
+                <div class="section-title"><span>🤝</span> LinkedIn Engine</div>
+                <div class="stat-row">
+                    <div class="stat-box">
+                        <div class="stat-num" id="li-dms">0</div>
+                        <div class="stat-label">DMs Sent</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="li-comments">0</div>
+                        <div class="stat-label">Comments</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="li-connects">0</div>
+                        <div class="stat-label">Connects</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Weekly Goal: 20 Connections</div>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" id="li-week-bar" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px;">📩 DM Templates</div>
+                    <div id="dm-templates"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px;">📝 Today's Activity</div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                        <button class="btn btn-sm btn-ghost" onclick="logLI('dm')">+ Log DM</button>
+                        <button class="btn btn-sm btn-ghost" onclick="logLI('comment')">+ Comment</button>
+                        <button class="btn btn-sm btn-ghost" onclick="logLI('post')">+ Post</button>
+                        <button class="btn btn-sm btn-ghost" onclick="logLI('connect')">+ Connect</button>
+                    </div>
+                    <div id="li-log"></div>
+                </div>
+            </div>
+
+            <!-- PM TOOLKIT -->
+            <div class="section" id="sec-toolkit">
+                <div class="section-title"><span>🧠</span> PM Toolkit</div>
+                <div class="card" id="pm-tip">
+                    <div class="card-title">💡 PM Tip of the Day</div>
+                    <p id="pm-tip-text" style="font-size:13px;margin-top:8px;color:var(--text2);line-height:1.6;"></p>
+                </div>
+                <div class="tracker-grid" id="toolkit-grid"></div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px;">📇 PM Flashcards</div>
+                    <div id="flashcard-area"
+                        style="text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                        <div id="fc-term" style="font-size:20px;font-weight:700;margin-bottom:8px;"></div>
+                        <div id="fc-def" style="font-size:13px;color:var(--text2);display:none;"></div>
+                        <button class="btn btn-sm btn-ghost" style="margin-top:12px;" onclick="flipCard()">Flip
+                            Card</button>
+                    </div>
+                    <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;">
+                        <button class="btn btn-sm btn-ghost" onclick="prevCard()">← Prev</button>
+                        <button class="btn btn-sm btn-ghost" onclick="nextCard()">Next →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEARNING -->
+            <div class="section" id="sec-learning">
+                <div class="section-title"><span>📚</span> Learning Tracker</div>
+                <button class="btn btn-primary" onclick="openAddLearning()" style="margin-bottom:14px;">+ Add
+                    Entry</button>
+                <div id="learning-list"></div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:12px;">📊 Skill Radar</div>
+                    <canvas id="skill-radar" width="300" height="300"
+                        style="width:100%;max-width:300px;display:block;margin:0 auto;"></canvas>
+                    <div id="skill-sliders" style="margin-top:12px;"></div>
+                </div>
+            </div>
+
+            <!-- HEALTH -->
+            <div class="section" id="sec-health">
+                <div class="section-title"><span>🏋️</span> Health & Wellness</div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px;">💧 Water Tracker (8 glasses)</div>
+                    <div class="water-glasses" id="water-glasses"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px;">😊 Today's Mood</div>
+                    <div class="mood-row" id="mood-row"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px;">🏃 Today's Workout</div>
+                    <p id="workout-suggestion" style="font-size:13px;color:var(--text2);margin-bottom:10px;"></p>
+                    <button class="btn btn-sm btn-primary" onclick="completeWorkout()">✅ Done!</button>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="margin-bottom:10px;">😴 Sleep Log</div>
+                    <div style="display:flex;gap:10px;margin-bottom:10px;">
+                        <div class="ob-group" style="flex:1;margin:0;"><label>Bedtime</label><input type="time"
+                                id="h-bed"></div>
+                        <div class="ob-group" style="flex:1;margin:0;"><label>Wake</label><input type="time"
+                                id="h-wake"></div>
+                    </div>
+                    <button class="btn btn-sm btn-ghost" onclick="logSleep()">Log Sleep</button>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🩸 Period Tracker</div>
+                        <div class="toggle" id="period-toggle" onclick="togglePeriod()"></div>
+                    </div>
+                    <div id="period-area" style="display:none;margin-top:10px;">
+                        <input type="date" id="period-date"
+                            style="padding:8px;background:var(--glass2);border:1px solid var(--card-border);border-radius:var(--radius-xs);color:var(--text);font-family:'Poppins';">
+                        <button class="btn btn-sm btn-ghost" style="margin-left:8px;" onclick="logPeriod()">Log</button>
+                        <div id="period-info" style="margin-top:8px;font-size:12px;color:var(--text3);"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /main-content -->
+
+        <!-- BOTTOM NAV -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <div class="nav-item active" onclick="showSection('dashboard')">
+                <div class="nav-icon">🏠</div>Home
+            </div>
+            <div class="nav-item" onclick="showSection('schedule')">
+                <div class="nav-icon">⏰</div>Schedule
+            </div>
+            <div class="nav-item" onclick="showSection('journal')">
+                <div class="nav-icon">📓</div>Journal
+            </div>
+            <div class="nav-item" onclick="showSection('tasks')">
+                <div class="nav-icon">✅</div>Tasks
+            </div>
+            <div class="nav-item" onclick="showMore()">
+                <div class="nav-icon">✨</div>More
+            </div>
+        </nav>
+
+        <!-- VOICE FAB -->
+        <button class="voice-fab" id="voice-fab" onclick="toggleVoice()">🎙️</button>
+
+        <!-- VOICE MODAL -->
+        <div class="voice-modal" id="voice-modal">
+            <div class="voice-content">
+                <div style="font-size:14px;font-weight:600;margin-bottom:8px;">Bharat is listening... 🌸</div>
+                <div class="voice-waves">🎤</div>
+                <div class="voice-text" id="voice-result">Say something...</div>
+                <button class="btn btn-ghost" onclick="closeVoice()">Close</button>
+            </div>
+        </div>
+
+        <!-- MORE MENU MODAL -->
+        <div class="modal-overlay" id="more-modal">
+            <div class="modal-sheet">
+                <div class="modal-handle"></div>
+                <h2>More Features ✨</h2>
+                <div class="tracker-grid">
+                    <div class="tracker-card" onclick="showSection('interview');closeMore()">
+                        <div class="tc-icon">🎤</div>
+                        <div class="tc-title">Interview Prep</div>
+                    </div>
+                    <div class="tracker-card" onclick="showSection('resume');closeMore()">
+                        <div class="tc-icon">📄</div>
+                        <div class="tc-title">Resume Grind</div>
+                    </div>
+                    <div class="tracker-card" onclick="showSection('portfolio');closeMore()">
+                        <div class="tc-icon">🗂️</div>
+                        <div class="tc-title">Portfolio</div>
+                    </div>
+                    <div class="tracker-card" onclick="showSection('blog');closeMore()">
+                        <div class="tc-icon">✍️</div>
+                        <div class="tc-title">Medium Blog</div>
+                    </div>
+                    <div class="tracker-card" onclick="showSection('linkedin');closeMore()">
+                        <div class="tc-icon">🤝</div>
+                        <div class="tc-title">LinkedIn</div>
+                    </div>
+                    <div class="tracker-card" onclick="showSection('toolkit');closeMore()">
+                        <div class="tc-icon">🧠</div>
+                        <div class="tc-title">PM Toolkit</div>
+                    </div>
+                    <div class="tracker-card" onclick="showSection('learning');closeMore()">
+                        <div class="tc-icon">📚</div>
+                        <div class="tc-title">Learning</div>
+                    </div>
+                    <div class="tracker-card" onclick="showSection('health');closeMore()">
+                        <div class="tc-icon">🏋️</div>
+                        <div class="tc-title">Health</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD MODAL (generic) -->
+        <div class="modal-overlay" id="add-modal">
+            <div class="modal-sheet">
+                <div class="modal-handle"></div>
+                <h2 id="add-modal-title">Add</h2>
+                <div id="add-modal-body"></div>
+            </div>
+        </div>
+
+        <!-- CONFETTI -->
+        <div class="confetti-container" id="confetti" style="display:none;"></div>
+
+        <script>
+            // ============ DATA & CONSTANTS ============
+            const LS = k => JSON.parse(localStorage.getItem(k) || 'null');
+            const SS = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+            const today = () => new Date().toISOString().slice(0, 10);
+            const now = () => new Date();
+            const fmt12 = d => { let h = d.getHours(), m = d.getMinutes(), a = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${m < 10 ? '0' + m : m} ${a}`; };
+            const timeToMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+
+            const BHARATMSGS = [
+                "Chalo babes, let's go! Today is YOUR day to shine! 🌟", "No excuses today 💅 You're one step closer to that PM role!",
+                "You've got this! Every rejection is just redirection, queen 👑", "Rise and grind, babe! Future PMs don't hit snooze 🔥",
+                "Okay bestie, let's make today so productive we scare ourselves 💗", "PM queens don't wait for opportunities — they CREATE them ✨",
+                "You're not behind, you're just getting started. And that's POWERFUL 💪", "Today's the day you write that blog, send that DM, and win 🏆",
+                "Remember: every PM started where you are right now. Keep going! 🌸", "You're literally training to be a Product Manager. How cool is that?! 🚀"
+            ];
+            const AFFIRMATIONS = [
+                "I am capable of building products that change lives 💫", "My unique perspective is my superpower in PM 🌟",
+                "I deserve a seat at the table, and I'm claiming it 👑", "I am learning, growing, and becoming unstoppable every day 🔥",
+                "My PM journey is valid and my progress is real 💗", "I bring value everywhere I go — that's PM energy ✨",
+                "I am not an imposter. I am a product leader in the making 💪", "Every case study I write brings me closer to my dream role 📝",
+                "I network with confidence because I have so much to offer 🤝", "My voice matters in every room I enter 🎤"
+            ];
+            const SCHEDULE_DEFAULT = [
+                { t: '05:30', title: 'Wake Up + Affirmation', desc: 'Rise and shine, queen! 🌅', icon: '🌅' },
+                { t: '05:45', title: 'Freshen Up', desc: '15-min timer — splash that cold water! 💧', icon: '🪥' },
+                { t: '06:00', title: 'Journal Time', desc: 'Write your goals, gratitude & intentions 📓', icon: '📓' },
+                { t: '06:30', title: 'Exercise', desc: '20-min home workout — move that body! 🏋️', icon: '🏋️' },
+                { t: '07:00', title: 'Cold Water + Skincare', desc: 'Hydrate inside & out 💧', icon: '💧' },
+                { t: '07:15', title: 'PM Interview Video', desc: 'Watch 1 prep video 🎬', icon: '🎬' },
+                { t: '08:00', title: 'Resume Grinding', desc: 'Improve 1 bullet point today 📄', icon: '📄' },
+                { t: '08:45', title: 'Portfolio Update', desc: 'Add 1 project note or case study draft 🗂️', icon: '🗂️' },
+                { t: '09:00', title: 'Deep Work Block 1', desc: 'PM learning — courses, books, articles 🧠', icon: '🧠' },
+                { t: '10:30', title: 'Hydration + Posture', desc: 'Drink water, fix your posture babe! 💧', icon: '💧' },
+                { t: '11:00', title: 'LinkedIn Networking', desc: 'DM 3 people, comment on 5 posts 🤝', icon: '🤝' },
+                { t: '12:00', title: 'Lunch Break', desc: 'Eat well, rest guilt-free! 🍱', icon: '🍱' },
+                { t: '13:00', title: 'Deep Work Block 2', desc: 'PM frameworks or job apps 💼', icon: '💼' },
+                { t: '14:30', title: 'Interview Practice', desc: 'Answer 1 behavioral/PM question out loud 🎤', icon: '🎤' },
+                { t: '15:30', title: 'Hydration + Stretch', desc: 'Water break + stretch it out 🧘', icon: '🧘' },
+                { t: '16:00', title: 'Blog Writing', desc: 'Write today\'s Medium draft ✍️', icon: '✍️' },
+                { t: '17:30', title: 'Edit & Publish', desc: 'Review yesterday\'s draft 📝', icon: '📝' },
+                { t: '18:30', title: 'Evening Walk', desc: 'Light movement, fresh air 🌳', icon: '🌳' },
+                { t: '19:00', title: 'Learning Log', desc: 'What did you learn today? 📚', icon: '📚' },
+                { t: '20:00', title: 'Tomorrow Planning', desc: 'Set 3 priorities for tomorrow 🎯', icon: '🎯' },
+                { t: '21:00', title: 'Wind Down', desc: 'Read or podcast, no screens 📖', icon: '📖' },
+                { t: '22:30', title: 'Sleep Time', desc: 'Goodnight queen! Tomorrow we go again 🌙', icon: '🌙' }
+            ];
+            const BEHAVIORAL_QS = [
+                "Tell me about a time you influenced without authority.", "Describe a situation where you had to make a decision with incomplete data.",
+                "Tell me about a time you failed and what you learned.", "Describe how you prioritized competing features.",
+                "Tell me about a time you resolved a conflict in your team.", "How did you handle negative feedback from a stakeholder?",
+                "Describe a time you had to say no to a feature request.", "Tell me about your most impactful product decision.",
+                "How did you measure the success of a product you worked on?", "Describe a time you had to pivot your product strategy.",
+                "Tell me about a time you used data to make a product decision.", "How did you handle a product launch that didn't go as planned?",
+                "Describe a time you had to manage up.", "Tell me about a time you had to balance user needs vs business goals.",
+                "How did you build alignment across cross-functional teams?", "Tell me about handling a difficult stakeholder.",
+                "Describe how you conducted user research that changed your product direction.", "Tell me about a trade-off you made between quality and speed.",
+                "How did you handle scope creep in a project?", "Tell me about a time you championed the user.",
+                "Describe your approach to setting product goals.", "Tell me about a time you had to learn a new domain quickly.",
+                "How did you handle competing priorities from different teams?", "Tell me about a time you turned around an underperforming product.",
+                "Describe how you communicated a product vision to your team.", "Tell me about working with engineers to ship a complex feature.",
+                "How did you handle a disagreement about product direction?", "Tell me about building a product from 0 to 1.",
+                "Describe a time you used competitive analysis.", "Tell me about your experience with A/B testing.",
+                "How did you identify and validate a new product opportunity?", "Tell me about setting and tracking KPIs.",
+                "Describe a time you simplified a complex user flow.", "Tell me about managing technical debt.",
+                "How did you handle a product recall or rollback?", "Tell me about building a product roadmap.",
+                "Describe your approach to writing PRDs.", "Tell me about a time you mentored someone.",
+                "How did you balance short-term wins with long-term vision?", "Tell me about presenting to executives.",
+                "Describe how you gathered and synthesized user feedback.", "Tell me about a product metric you improved significantly.",
+                "How did you ensure accessibility in your product?", "Tell me about leading a cross-functional team.",
+                "Describe your experience with agile/scrum methodology.", "Tell me about a time your hypothesis was wrong.",
+                "How did you handle resource constraints?", "Tell me about building partnerships for your product.",
+                "Describe your approach to competitive positioning.", "Tell me about a product you sunset and why."
+            ];
+            const TECHNICAL_QS = [
+                "How would you estimate the number of Uber rides per day in Mumbai?", "Design a product for elderly people to order groceries.",
+                "What metrics would you track for Instagram Reels?", "How would you improve Google Maps for India?",
+                "Design a feature to increase DAU of Spotify.", "What's your approach to the RICE prioritization framework?",
+                "How would you redesign Zomato's checkout flow?", "Estimate the market size for online tutoring in India.",
+                "Design a product to help remote teams collaborate.", "What metrics matter most for a B2B SaaS product?",
+                "How would you prioritize a backlog of 50 features?", "Design an onboarding flow for a fintech app.",
+                "What's your north star metric for YouTube?", "How would you reduce churn for a subscription app?",
+                "Design a notification system for an e-commerce app.", "Estimate the number of WhatsApp messages sent daily in India.",
+                "How would you improve LinkedIn's job search?", "Design a feature for Swiggy to increase order frequency.",
+                "What frameworks would you use for competitive analysis?", "How would you build a product growth strategy?"
+            ];
+            const PM_TIPS = [
+                "Always start with the user problem, never the solution 🎯", "Data informs decisions, but intuition + empathy fill the gaps ❤️",
+                "A good PM says 'no' more than 'yes' — prioritization is a superpower 💪", "Your PRD should tell a story, not just list features 📖",
+                "Metrics without context are just numbers — always ask 'so what?' 🤔", "The best PMs are great listeners before they're great talkers 👂",
+                "Ship fast, learn faster. Perfection is the enemy of progress 🚀", "Cross-functional trust is built in 1:1s, not just meetings 🤝",
+                "If you can't explain your product strategy in 30 seconds, simplify it ✂️", "User interviews > surveys for deep insights every time 🔍"
+            ];
+            const PM_FLASHCARDS = [
+                { term: 'DAU/MAU', def: 'Daily/Monthly Active Users — measures how often users engage with your product' },
+                { term: 'Churn Rate', def: 'Percentage of users who stop using your product over a given period' },
+                { term: 'North Star Metric', def: 'The single metric that best captures the core value your product delivers to users' },
+                { term: 'RICE Score', def: 'Reach × Impact × Confidence ÷ Effort — a prioritization framework' },
+                { term: 'PRD', def: 'Product Requirements Document — outlines what to build, why, and success criteria' },
+                { term: 'OKR', def: 'Objectives & Key Results — a goal-setting framework for measurable outcomes' },
+                { term: 'Retention Rate', def: 'Percentage of users who continue using your product after their first use' },
+                { term: 'Funnel Analysis', def: 'Tracking user progression through a series of steps toward a goal' },
+                { term: 'JTBD', def: 'Jobs To Be Done — framework focusing on what users are trying to accomplish' },
+                { term: 'A/B Testing', def: 'Comparing two versions of something to see which performs better' },
+                { term: 'LTV', def: 'Lifetime Value — total revenue a user generates over their entire relationship' },
+                { term: 'CAC', def: 'Customer Acquisition Cost — how much it costs to acquire a new user' },
+                { term: 'Sprint', def: 'A time-boxed period (usually 2 weeks) for completing a set of work items' },
+                { term: 'User Story', def: 'A short statement: As a [user], I want [goal] so that [benefit]' },
+                { term: 'MVP', def: 'Minimum Viable Product — the simplest version to test product-market fit' }
+            ];
+            const WORKOUTS = [
+                "20 jumping jacks → 15 squats → 10 push-ups → 30s plank → 15 lunges × 3 rounds 🔥",
+                "30s high knees → 20 mountain climbers → 15 burpees → 20 bicycle crunches × 3 rounds 💪",
+                "20 sumo squats → 10 tricep dips → 30s wall sit → 15 donkey kicks each leg × 3 rounds 🏋️",
+                "15 star jumps → 20 Russian twists → 12 push-ups → 20 leg raises × 3 rounds ⚡",
+                "30s jump rope (air) → 15 squats → 10 pike push-ups → 20 flutter kicks × 3 rounds 🌟"
+            ];
+            const DM_TEMPLATES = [
+                { title: 'Cold Outreach to PM', text: `Hi [Name]! I came across your profile and I'm really inspired by your work in product management at [Company]. I'm transitioning into PM and would love to learn from your experience. Would you be open to a 15-minute chat? I'd really appreciate it! 😊` },
+                { title: 'Asking for Referral', text: `Hi [Name], hope you're doing well! I noticed [Company] has an open PM role that aligns with my skills. I've been actively building my PM portfolio and would love to explore this opportunity. Would you be comfortable referring me? Happy to share my resume! 🙏` },
+                { title: 'Informational Interview', text: `Hi [Name]! I'm fascinated by the product work at [Company] and I'm actively transitioning into PM. Would you have 15-20 minutes for a quick informational chat? I'd love to learn about your journey and any advice you'd share. Thank you! ✨` },
+                { title: 'Thank You After Call', text: `Hi [Name], thank you so much for taking the time to chat with me today! Your insights about [topic discussed] were incredibly valuable. I'll definitely be applying your advice. Looking forward to staying connected! 🙏💗` }
+            ];
+            const BLOG_IDEAS = [
+                "How I'd Redesign Zomato's User Experience 🍕", "My Take on RICE Prioritization Framework 📊",
+                "What I Learned from 30 PM Interviews 🎤", "Product Thinking: Why Every Feature Needs a North Star ⭐",
+                "DAU vs MAU: Which Metric Actually Matters? 📈", "The Art of Writing a PRD That Engineers Love 📝",
+                "Why User Research Changed My Entire Product Perspective 🔍", "OKRs That Actually Work: A Beginner's Guide 🎯",
+                "Breaking Down Spotify's Recommendation Algorithm 🎵", "PM Lessons from India's Fastest Growing Startups 🚀"
+            ];
+            const RESUME_SECTIONS = ['Summary', 'Skills', 'Experience Bullets', 'Projects', 'Education', 'Certifications'];
+            const TASK_CATS = ['All', 'Personal', 'PM Learning', 'Job Hunt', 'Content', 'Networking'];
+            const SKILLS_LABELS = ['Strategy', 'Data', 'Execution', 'Leadership', 'Communication', 'UX Thinking'];
+
+            // ============ STATE ============
+            let user = LS('bharat_user') || null;
+            let currentSection = 'dashboard';
+            let fcIndex = 0;
+            let mockInterval = null;
+            let mockSeconds = 1800;
+            let idleTimer = null;
+            let notifPermission = false;
+
+            // ============ ONBOARDING ============
+            function completeOnboarding() {
+                const n = document.getElementById('ob-name').value.trim();
+                if (!n) { alert('Tell me your name, babes! 🌸'); return; }
+                user = {
+                    name: n, email: document.getElementById('ob-email').value.trim(),
+                    linkedin: document.getElementById('ob-linkedin').value.trim(),
+                    medium: document.getElementById('ob-medium').value.trim(),
+                    wake: document.getElementById('ob-wake').value || '05:30',
+                    sleep: document.getElementById('ob-sleep').value || '22:30',
+                    created: today()
+                };
+                SS('bharat_user', user);
+                document.getElementById('onboarding').classList.add('hidden');
+                document.getElementById('app').style.display = 'flex';
+                requestNotifPermission();
+                initApp();
+                celebrate('Welcome to the squad, ' + user.name + '! 🌸💗');
+            }
+
+            // ============ INIT ============
+            function initApp() {
+                updateDashboard();
+                renderSchedule();
+                renderJournal();
+                renderTasks();
+                renderPrepVideos();
+                renderBehavioralQs();
+                renderTechnicalQs();
+                renderResume();
+                renderPortfolio();
+                renderBlog();
+                renderLinkedIn();
+                renderToolkit();
+                renderLearning();
+                renderHealth();
+                startClockLoop();
+                setupIdleDetection();
+                setupScheduledNotifs();
+                renderJournalRating();
+            }
+
+            // ============ CLOCK ============
+            function startClockLoop() {
+                setInterval(() => {
+                    const n = now();
+                    document.getElementById('dash-time').textContent = fmt12(n);
+                    updateNextTask();
+                }, 1000);
+                document.getElementById('dash-time').textContent = fmt12(now());
+                updateNextTask();
+            }
+
+            // ============ NAVIGATION ============
+            function showSection(id) {
+                currentSection = id;
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                const sec = document.getElementById('sec-' + id);
+                if (sec) sec.classList.add('active');
+                document.querySelectorAll('.nav-item').forEach((n, i) => { n.classList.remove('active'); });
+                const navMap = { dashboard: 0, schedule: 1, journal: 2, tasks: 3 };
+                if (navMap[id] !== undefined) document.querySelectorAll('.nav-item')[navMap[id]].classList.add('active');
+                document.getElementById('main-content').scrollTop = 0;
+            }
+            function showMore() { document.getElementById('more-modal').classList.add('show'); }
+            function closeMore() { document.getElementById('more-modal').classList.remove('show'); }
+            document.getElementById('more-modal').addEventListener('click', e => { if (e.target.id === 'more-modal') closeMore(); });
+            document.getElementById('add-modal').addEventListener('click', e => { if (e.target.id === 'add-modal') closeAddModal(); });
+            function closeAddModal() { document.getElementById('add-modal').classList.remove('show'); }
+            function openAddModal(title, html) {
+                document.getElementById('add-modal-title').textContent = title;
+                document.getElementById('add-modal-body').innerHTML = html;
+                document.getElementById('add-modal').classList.add('show');
+            }
+
+            // ============ DASHBOARD ============
+            function updateDashboard() {
+                if (!user) return;
+                const h = now().getHours();
+                let greet = h < 12 ? 'Good morning' : 'Good afternoon';
+                if (h >= 17) greet = 'Good evening';
+                document.getElementById('dash-greet').textContent = `${greet}, ${user.name}! 🌸`;
+                document.getElementById('dash-sub').textContent = getRandomItem(AFFIRMATIONS);
+                document.getElementById('dash-msg').innerHTML = getRandomItem(BHARATMSGS);
+                // Streaks
+                document.getElementById('str-journal').textContent = calcStreak('bharat_journal');
+                document.getElementById('str-blog').textContent = calcStreak('bharat_blog_streak');
+                document.getElementById('str-interview').textContent = calcStreak('bharat_prep_streak');
+                document.getElementById('str-network').textContent = calcStreak('bharat_li_streak');
+                // Top 3
+                renderTop3();
+                // Progress rings
+                renderDashRings();
+            }
+            function renderTop3() {
+                const tasks = LS('bharat_tasks') || [];
+                const top = tasks.filter(t => t.priority && t.date === today());
+                const el = document.getElementById('top3-list');
+                if (!top.length) { el.innerHTML = '<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:12px;">No priorities set yet today</div>'; return; }
+                el.innerHTML = top.slice(0, 3).map((t, i) => `<div class="top3-item ${t.done ? 'done' : ''}" onclick="toggleTask(${tasks.indexOf(t)})">
+<div class="check">${t.done ? '✓' : ''}</div><div class="t3-text">${t.text}</div></div>`).join('');
+            }
+            function renderDashRings() {
+                const tasks = LS('bharat_tasks') || [];
+                const todayTasks = tasks.filter(t => t.date === today());
+                const doneT = todayTasks.filter(t => t.done).length;
+                const totalT = todayTasks.length || 1;
+                const water = LS('bharat_water_' + today()) || 0;
+                const learned = (LS('bharat_learning') || []).length;
+                const li = LS('bharat_li_' + today()) || { dms: 0, comments: 0, posts: 0, connects: 0 };
+                const liTotal = (li.dms || 0) + (li.comments || 0);
+                const data = [
+                    { label: 'Tasks', val: doneT, max: totalT, color: '#ec4899' },
+                    { label: 'Water', val: water, max: 8, color: '#60a5fa' },
+                    { label: 'Learn', val: Math.min(learned, 10), max: 10, color: '#a78bfa' },
+                    { label: 'Network', val: Math.min(liTotal, 8), max: 8, color: '#f472b6' }
+                ];
+                document.getElementById('dash-rings').innerHTML = data.map(d => {
+                    const pct = Math.min(d.val / d.max * 100, 100); const r = 28; const c = 2 * Math.PI * r; const off = c - (pct / 100 * c);
+                    return `<div style="text-align:center;"><div class="progress-ring"><svg width="70" height="70"><circle class="ring-bg" cx="35" cy="35" r="${r}" stroke-width="5"/><circle class="ring-fg" cx="35" cy="35" r="${r}" stroke-width="5" stroke="${d.color}" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg><div class="ring-label" style="color:${d.color}">${d.val}</div></div><div style="font-size:9px;color:var(--text3);margin-top:4px;">${d.label}</div></div>`;
+                }).join('');
+            }
+
+            // ============ SCHEDULE ============
+            function renderSchedule() {
+                const sched = LS('bharat_schedule') || SCHEDULE_DEFAULT;
+                const nowMin = now().getHours() * 60 + now().getMinutes();
+                const el = document.getElementById('schedule-list');
+                el.innerHTML = sched.map((s, i) => {
+                    const sMin = timeToMin(s.t);
+                    const nextIdx = i < sched.length - 1 ? timeToMin(sched[i + 1].t) : 1440;
+                    const isCurrent = nowMin >= sMin && nowMin < nextIdx;
+                    const isPast = nowMin >= nextIdx;
+                    return `<div class="time-block ${isCurrent ? 'now' : ''} ${isPast ? 'past' : ''}">
+<div class="tb-time">${formatTime12(s.t)}</div>
+<div class="tb-info"><div class="tb-title">${s.title}</div><div class="tb-desc">${s.desc}</div></div>
+<div class="tb-icon">${s.icon}</div></div>`;
+                }).join('');
+            }
+            function formatTime12(t) { const [h, m] = t.split(':').map(Number); const a = h >= 12 ? 'PM' : 'AM'; return `${h % 12 || 12}:${m < 10 ? '0' + m : m} ${a}`; }
+            function updateNextTask() {
+                const sched = LS('bharat_schedule') || SCHEDULE_DEFAULT;
+                const nowMin = now().getHours() * 60 + now().getMinutes();
+                let next = sched.find(s => timeToMin(s.t) > nowMin);
+                if (!next) next = sched[0];
+                const diffMin = timeToMin(next.t) - nowMin;
+                const diffStr = diffMin > 0 ? `in ${diffMin} min` : 'tomorrow';
+                document.getElementById('dash-next').textContent = `⏳ Next: ${next.title} — ${diffStr}`;
+            }
+
+            // ============ JOURNAL ============
+            function showJournalTab(tab) {
+                ['write', 'history', 'calendar'].forEach(t => {
+                    document.getElementById('journal-' + t).style.display = t === tab ? 'block' : 'none';
+                });
+                document.querySelectorAll('#sec-journal .tab-item').forEach((el, i) => {
+                    el.classList.toggle('active', ['write', 'history', 'calendar'][i] === tab);
+                });
+                if (tab === 'history') renderJournalHistory();
+                if (tab === 'calendar') renderJournalCalendar();
+            }
+            function renderJournalRating() {
+                const el = document.getElementById('j-rating');
+                el.innerHTML = '';
+                for (let i = 1; i <= 10; i++) {
+                    const b = document.createElement('div');
+                    b.textContent = i; b.className = 'task-cat'; b.style.cursor = 'pointer';
+                    b.onclick = () => { document.querySelectorAll('#j-rating .task-cat').forEach(x => x.classList.remove('active')); b.classList.add('active'); };
+                    el.appendChild(b);
+                }
+            }
+            function saveJournal() {
+                const entries = LS('bharat_journal_entries') || {};
+                const rating = document.querySelector('#j-rating .task-cat.active');
+                entries[today()] = {
+                    goals: document.getElementById('j-goals').value, grateful: document.getElementById('j-grateful').value,
+                    brave: document.getElementById('j-brave').value, insight: document.getElementById('j-insight').value,
+                    rating: rating ? parseInt(rating.textContent) : 0, tomorrow: document.getElementById('j-tomorrow').value, date: today()
+                };
+                SS('bharat_journal_entries', entries);
+                updateStreak('bharat_journal');
+                document.getElementById('journal-streak-display').textContent = calcStreak('bharat_journal') + ' days';
+                celebrate('Journal saved! You\'re amazing, ' + user.name + '! 📓💗');
+                updateDashboard();
+            }
+            function renderJournal() {
+                const entries = LS('bharat_journal_entries') || {};
+                const e = entries[today()];
+                if (e) {
+                    document.getElementById('j-goals').value = e.goals || '';
+                    document.getElementById('j-grateful').value = e.grateful || '';
+                    document.getElementById('j-brave').value = e.brave || '';
+                    document.getElementById('j-insight').value = e.insight || '';
+                    document.getElementById('j-tomorrow').value = e.tomorrow || '';
+                }
+                document.getElementById('journal-streak-display').textContent = calcStreak('bharat_journal') + ' days';
+            }
+            function renderJournalHistory() {
+                const entries = LS('bharat_journal_entries') || {};
+                const keys = Object.keys(entries).sort().reverse();
+                document.getElementById('journal-history').innerHTML = keys.length ? keys.map(k => {
+                    const e = entries[k];
+                    return `<div class="card"><div class="card-header"><div class="card-title">📅 ${k}</div><div class="card-subtitle">Rating: ${e.rating || '-'}/10</div></div>
+<div style="font-size:12px;color:var(--text2);line-height:1.8;">
+<div><strong>🎯 Goals:</strong> ${e.goals || '-'}</div>
+<div><strong>🙏 Grateful:</strong> ${e.grateful || '-'}</div>
+<div><strong>💪 Brave:</strong> ${e.brave || '-'}</div>
+<div><strong>💡 PM Insight:</strong> ${e.insight || '-'}</div>
+<div><strong>🌟 Tomorrow:</strong> ${e.tomorrow || '-'}</div></div></div>`;
+                }).join('') : '<div style="text-align:center;padding:30px;color:var(--text-dim);">No entries yet. Start writing! ✍️</div>';
+            }
+            function renderJournalCalendar() {
+                const entries = LS('bharat_journal_entries') || {};
+                const d = new Date(); const y = d.getFullYear(); const m = d.getMonth();
+                const firstDay = new Date(y, m, 1).getDay(); const daysInMonth = new Date(y, m + 1, 0).getDate();
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                let html = `<div style="text-align:center;font-weight:600;margin-bottom:10px;">${monthNames[m]} ${y}</div>`;
+                html += '<div class="cal-grid">';
+                ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach(d => html += `<div style="font-size:10px;color:var(--text-dim);text-align:center;">${d}</div>`);
+                for (let i = 0; i < firstDay; i++)html += '<div></div>';
+                for (let i = 1; i <= daysInMonth; i++) {
+                    const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                    const hasEntry = entries[dateStr]; const isToday = dateStr === today();
+                    html += `<div class="cal-cell ${hasEntry ? 'has-entry' : ''} ${isToday ? 'today' : ''}">${i}</div>`;
+                }
+                html += '</div>';
+                document.getElementById('journal-calendar').innerHTML = html;
+            }
+            function startVoiceJournal() {
+                if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) { alert('Speech recognition not supported'); return; }
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                recognition.continuous = true; recognition.interimResults = true; recognition.lang = 'en-IN';
+                recognition.onresult = e => {
+                    const t = Array.from(e.results).map(r => r[0].transcript).join('');
+                    const active = document.querySelector('.journal-prompt textarea:focus') || document.getElementById('j-goals');
+                    active.value += t;
+                };
+                recognition.start();
+            }
+
+            // ============ TASKS ============
+            function renderTaskCats() {
+                const el = document.getElementById('task-cats');
+                el.innerHTML = TASK_CATS.map((c, i) => `<div class="task-cat ${i === 0 ? 'active' : ''}" onclick="filterTasks('${c}',this)">${c}</div>`).join('');
+            }
+            function filterTasks(cat, el) {
+                document.querySelectorAll('.task-cat').forEach(c => c.classList.remove('active'));
+                el.classList.add('active');
+                renderTaskList(cat);
+            }
+            function addTask() {
+                const input = document.getElementById('task-input');
+                const text = input.value.trim(); if (!text) return;
+                const tasks = LS('bharat_tasks') || [];
+                const activeCat = document.querySelector('.task-cat.active');
+                const cat = activeCat && activeCat.textContent !== 'All' ? activeCat.textContent : 'Personal';
+                tasks.push({ text, cat, done: false, date: today(), priority: false, created: Date.now() });
+                SS('bharat_tasks', tasks); input.value = ''; renderTasks(); updateDashboard();
+            }
+            function toggleTask(idx) {
+                const tasks = LS('bharat_tasks') || [];
+                if (tasks[idx]) {
+                    tasks[idx].done = !tasks[idx].done; SS('bharat_tasks', tasks); renderTasks(); updateDashboard();
+                    if (tasks[idx].done) celebrate('Task done! You\'re crushing it! ✅💗');
+                }
+            }
+            function deleteTask(idx) {
+                const tasks = LS('bharat_tasks') || []; tasks.splice(idx, 1); SS('bharat_tasks', tasks); renderTasks(); updateDashboard();
+            }
+            function togglePriority(idx) {
+                const tasks = LS('bharat_tasks') || [];
+                if (tasks[idx]) { tasks[idx].priority = !tasks[idx].priority; SS('bharat_tasks', tasks); renderTasks(); updateDashboard(); }
+            }
+            function renderTasks() {
+                renderTaskCats(); renderTaskList('All');
+                const tasks = LS('bharat_tasks') || [];
+                const completed = tasks.filter(t => t.done && t.date === today()).length;
+                const total = tasks.filter(t => t.date === today()).length;
+                if (total > 0 && completed === total) { updateStreak('bharat_task_streak'); }
+                document.getElementById('task-streak').textContent = calcStreak('bharat_task_streak') + ' days';
+            }
+            function renderTaskList(cat) {
+                const tasks = LS('bharat_tasks') || [];
+                const filtered = cat === 'All' ? tasks : tasks.filter(t => t.cat === cat);
+                const todayTasks = filtered.filter(t => t.date === today());
+                const olderTasks = filtered.filter(t => t.date !== today() && !t.done);
+                let html = '';
+                if (olderTasks.length) {
+                    html += `<div class="overdue-nudge">👀 Babes, you have ${olderTasks.length} overdue task(s). Let's not play!</div>`;
+                }
+                const allShow = [...todayTasks, ...olderTasks];
+                html += allShow.map((t, i) => {
+                    const realIdx = tasks.indexOf(t);
+                    return `<div class="task-item ${t.done ? 'done' : ''}">
+<div class="check" onclick="toggleTask(${realIdx})">${t.done ? '✓' : ''}</div>
+<div class="task-text">${t.text}</div>
+<span class="task-cat-badge">${t.cat}</span>
+<span style="cursor:pointer;font-size:14px;${t.priority ? 'color:var(--pink-400)' : 'color:var(--text-dim)'}" onclick="togglePriority(${realIdx})">⭐</span>
+<span class="task-del" onclick="deleteTask(${realIdx})">×</span></div>`;
+                }).join('');
+                document.getElementById('task-list').innerHTML = html || '<div style="text-align:center;padding:30px;color:var(--text-dim);">No tasks yet! Add one above ✨</div>';
+            }
+
+            // ============ UTILITIES ============
+            function getRandomItem(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+            function calcStreak(key) {
+                const data = LS(key + '_dates') || [];
+                if (!data.length) return 0;
+                let streak = 0; const d = new Date();
+                for (let i = 0; i < 365; i++) {
+                    const check = new Date(d); check.setDate(check.getDate() - i);
+                    const ds = check.toISOString().slice(0, 10);
+                    if (data.includes(ds)) streak++; else if (i > 0) break;
+                }
+                return streak;
+            }
+            function updateStreak(key) {
+                const data = LS(key + '_dates') || [];
+                if (!data.includes(today())) { data.push(today()); SS(key + '_dates', data); }
+            }
+            function celebrate(msg) {
+                const c = document.getElementById('confetti'); c.style.display = 'block'; c.innerHTML = '';
+                const colors = ['#ec4899', '#f472b6', '#d946ef', '#fbbf24', '#60a5fa', '#34d399'];
+                for (let i = 0; i < 50; i++) {
+                    const p = document.createElement('div'); p.className = 'confetti-piece';
+                    p.style.cssText = `left:${Math.random() * 100}%;background:${colors[Math.floor(Math.random() * colors.length)]};
+animation-delay:${Math.random() * 2}s;animation-duration:${2 + Math.random() * 2}s;
+width:${6 + Math.random() * 8}px;height:${6 + Math.random() * 8}px;border-radius:${Math.random() > .5 ? '50%' : '2px'};`;
+                    c.appendChild(p);
+                }
+                setTimeout(() => { c.style.display = 'none'; }, 4000);
+                if (msg) showToast(msg);
+            }
+            function showToast(msg) {
+                let t = document.createElement('div');
+                t.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ec4899,#d946ef);color:#fff;padding:12px 24px;border-radius:12px;font-size:13px;font-family:Poppins;z-index:9999;animation:slideUp .3s ease;box-shadow:0 8px 30px rgba(236,72,153,.3);max-width:90vw;text-align:center;';
+                t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3500);
+            }
+
+            // ============ NOTIFICATIONS ============
+            function requestNotifPermission() {
+                if ('Notification' in window && Notification.permission === 'default') {
+                    showToast('Babe, I need permission to remind you to be great. Allow notifications? 🌸');
+                    setTimeout(() => { Notification.requestPermission().then(p => { notifPermission = p === 'granted'; }); }, 2000);
+                } else if ('Notification' in window) { notifPermission = Notification.permission === 'granted'; }
+            }
+            function sendNotif(title, body) {
+                if (notifPermission && 'Notification' in window) {
+                    try { new Notification(title, { body, icon: '🌸' }); } catch (e) { }
+                }
+            }
+            function setupScheduledNotifs() {
+                const sched = LS('bharat_schedule') || SCHEDULE_DEFAULT;
+                setInterval(() => {
+                    const n = now(); const nowStr = `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+                    const match = sched.find(s => s.t === nowStr);
+                    if (match && n.getSeconds() < 2) { sendNotif('Bharat 🌸', match.title + ' — ' + match.desc); }
+                }, 1000);
+            }
+
+            // ============ IDLE DETECTION ============
+            function setupIdleDetection() {
+                let lastActive = Date.now();
+                ['mousemove', 'keypress', 'touchstart', 'click'].forEach(e =>
+                    document.addEventListener(e, () => { lastActive = Date.now(); }));
+                setInterval(() => {
+                    const h = now().getHours();
+                    if (h >= 6 && h <= 21 && Date.now() - lastActive > 90 * 60 * 1000) {
+                        showToast("Hey " + user.name + "! You've been quiet. What's happening? Let's refocus 🔥");
+                        sendNotif('Bharat 🌸', "You've been idle for 90 mins! Let's get back to it, queen! 💪");
+                        lastActive = Date.now();
+                    }
+                }, 60000);
+            }
+        </script>
+        <script>
+            // ============ INTERVIEW PREP ============
+            function showPrepTab(tab) {
+                ['videos', 'behavioral', 'technical', 'mock'].forEach(t => {
+                    const el = document.getElementById('prep-' + t); if (el) el.style.display = t === tab ? 'block' : 'none';
+                });
+                document.querySelectorAll('#sec-interview .tab-item').forEach((el, i) => {
+                    el.classList.toggle('active', ['videos', 'behavioral', 'technical', 'mock'][i] === tab);
+                });
+            }
+            function addVideo() {
+                const url = document.getElementById('video-url').value.trim(); if (!url) return;
+                const vids = LS('bharat_videos') || [];
+                vids.push({ url, watched: false, date: today() });
+                SS('bharat_videos', vids); document.getElementById('video-url').value = ''; renderPrepVideos();
+            }
+            function toggleVideo(i) {
+                const vids = LS('bharat_videos') || []; if (vids[i]) {
+                    vids[i].watched = !vids[i].watched; SS('bharat_videos', vids); renderPrepVideos();
+                    if (vids[i].watched) { updateStreak('bharat_prep_streak'); celebrate('Video watched! Knowledge is power 🎬💗'); }
+                }
+            }
+            function renderPrepVideos() {
+                const vids = LS('bharat_videos') || [];
+                document.getElementById('vid-watched').textContent = vids.filter(v => v.watched).length;
+                document.getElementById('vid-total').textContent = vids.length;
+                const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
+                document.getElementById('vid-week').textContent = vids.filter(v => v.watched && new Date(v.date) >= weekAgo).length;
+                document.getElementById('video-list').innerHTML = vids.map((v, i) =>
+                    `<div class="task-item ${v.watched ? 'done' : ''}"><div class="check" onclick="toggleVideo(${i})">${v.watched ? '✓' : ''}</div>
+<a href="${v.url}" target="_blank" style="flex:1;font-size:12px;color:var(--text2);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${v.url}</a>
+<span class="task-del" onclick="deleteVideo(${i})">×</span></div>`
+                ).join('') || '<div style="text-align:center;padding:20px;color:var(--text-dim);">No videos yet. Add a YouTube link above! 🎬</div>';
+            }
+            function deleteVideo(i) { const v = LS('bharat_videos') || []; v.splice(i, 1); SS('bharat_videos', v); renderPrepVideos(); }
+            function newBehavioralQ() { document.getElementById('daily-bq').textContent = getRandomItem(BEHAVIORAL_QS); }
+            function renderBehavioralQs() {
+                document.getElementById('daily-bq').textContent = getRandomItem(BEHAVIORAL_QS);
+                document.getElementById('bq-list').innerHTML = '<div class="card"><div class="card-title" style="margin-bottom:10px;">📋 All Questions (' + BEHAVIORAL_QS.length + ')</div>' +
+                    BEHAVIORAL_QS.map((q, i) => `<div style="padding:8px 0;border-bottom:1px solid var(--card-border);font-size:12px;color:var(--text2);">${i + 1}. ${q}</div>`).join('') + '</div>';
+            }
+            function renderTechnicalQs() {
+                document.getElementById('tq-list').innerHTML = '<div class="card"><div class="card-title" style="margin-bottom:10px;">🧠 Technical Questions (' + TECHNICAL_QS.length + ')</div>' +
+                    TECHNICAL_QS.map((q, i) => `<div style="padding:8px 0;border-bottom:1px solid var(--card-border);font-size:12px;color:var(--text2);">${i + 1}. ${q}</div>`).join('') + '</div>';
+            }
+            let answerRecorder = null; let answerChunks = []; let answerBlob = null;
+            function recordAnswer() {
+                if (!navigator.mediaDevices) { alert('Microphone not available'); return; }
+                navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+                    answerRecorder = new MediaRecorder(stream); answerChunks = [];
+                    answerRecorder.ondataavailable = e => answerChunks.push(e.data);
+                    answerRecorder.onstop = () => { answerBlob = new Blob(answerChunks, { type: 'audio/webm' }); showToast('Answer recorded! Hit playback to hear yourself 🎙️'); };
+                    answerRecorder.start(); showToast('Recording... Click again to stop 🔴');
+                    setTimeout(() => { if (answerRecorder && answerRecorder.state === 'recording') answerRecorder.stop(); }, 120000);
+                }).catch(() => alert('Microphone access denied'));
+            }
+            function playbackAnswer() {
+                if (!answerBlob) { showToast('No recording yet! Record an answer first 🎙️'); return; }
+                const url = URL.createObjectURL(answerBlob); const a = new Audio(url); a.play();
+            }
+            function startMock() {
+                mockSeconds = 1800; updateMockDisplay();
+                if (mockInterval) clearInterval(mockInterval);
+                document.getElementById('mock-question').textContent = getRandomItem([...BEHAVIORAL_QS, ...TECHNICAL_QS]);
+                mockInterval = setInterval(() => {
+                    mockSeconds--; updateMockDisplay();
+                    if (mockSeconds <= 0) { clearInterval(mockInterval); showToast('Mock session complete! You crushed it! 🎤💗'); celebrate('Mock interview done!'); }
+                    if (mockSeconds % 300 === 0 && mockSeconds > 0) { document.getElementById('mock-question').textContent = getRandomItem([...BEHAVIORAL_QS, ...TECHNICAL_QS]); }
+                }, 1000);
+            }
+            function stopMock() { if (mockInterval) { clearInterval(mockInterval); mockInterval = null; showToast('Session stopped'); } }
+            function nextMockQ() { document.getElementById('mock-question').textContent = getRandomItem([...BEHAVIORAL_QS, ...TECHNICAL_QS]); }
+            function updateMockDisplay() { const m = Math.floor(mockSeconds / 60); const s = mockSeconds % 60; document.getElementById('mock-timer').textContent = `${m}:${s < 10 ? '0' + s : s}`; }
+
+            // ============ RESUME ============
+            function renderResume() {
+                const checked = LS('bharat_resume') || {};
+                const total = RESUME_SECTIONS.length; const done = Object.values(checked).filter(Boolean).length;
+                const pct = Math.round(done / total * 100);
+                document.getElementById('resume-pct').textContent = pct + '% complete';
+                document.getElementById('resume-bar').style.width = pct + '%';
+                document.getElementById('resume-checklist').innerHTML = RESUME_SECTIONS.map(s =>
+                    `<div class="task-item ${checked[s] ? 'done' : ''}"><div class="check" onclick="toggleResume('${s}')">${checked[s] ? '✓' : ''}</div>
+<div class="task-text">${s}</div></div>`).join('');
+            }
+            function toggleResume(s) { const c = LS('bharat_resume') || {}; c[s] = !c[s]; SS('bharat_resume', c); renderResume(); }
+            function scanATS() {
+                const jd = document.getElementById('ats-jd').value.toLowerCase();
+                if (!jd) { showToast('Paste a job description first!'); return; }
+                const keywords = ['product management', 'agile', 'scrum', 'user research', 'data analysis', 'stakeholder', 'roadmap', 'KPI', 'metrics',
+                    'A/B testing', 'user stories', 'PRD', 'cross-functional', 'prioritization', 'SQL', 'analytics', 'strategy', 'UX', 'wireframe',
+                    'sprint', 'backlog', 'customer journey', 'retention', 'engagement', 'growth', 'MVP', 'iteration', 'hypothesis', 'OKR', 'funnel'];
+                const found = keywords.filter(k => jd.includes(k));
+                const missing = keywords.filter(k => !jd.includes(k));
+                document.getElementById('ats-results').innerHTML =
+                    `<div style="font-size:12px;"><div style="margin-bottom:8px;"><strong style="color:#34d399;">✅ Found (${found.length}):</strong> ${found.join(', ') || 'None'}</div>
+<div><strong style="color:#f472b6;">💡 Consider adding:</strong> ${missing.slice(0, 10).join(', ')}</div></div>`;
+            }
+
+            // ============ PORTFOLIO ============
+            function renderPortfolio() {
+                const cases = LS('bharat_cases') || [];
+                const done = cases.filter(c => c.status === 'done').length;
+                const pct = cases.length ? Math.round(done / cases.length * 100) : 0;
+                document.getElementById('port-pct').textContent = pct + '% complete';
+                document.getElementById('port-bar').style.width = pct + '%';
+                document.getElementById('case-list').innerHTML = cases.map((c, i) =>
+                    `<div class="card"><div class="card-header"><div><div class="card-title">${c.title}</div>
+<div class="card-subtitle">${c.status}</div></div>
+<span class="task-del" onclick="deleteCase(${i})">×</span></div>
+<div style="font-size:12px;color:var(--text2);line-height:1.6;">
+${c.problem ? '<div><strong>Problem:</strong> ' + c.problem + '</div>' : ''}
+${c.solution ? '<div><strong>Solution:</strong> ' + c.solution + '</div>' : ''}
+${c.metrics ? '<div><strong>Metrics:</strong> ' + c.metrics + '</div>' : ''}
+${c.link ? '<div><a href="' + c.link + '" target="_blank" style="color:var(--pink-400);">View Published →</a></div>' : ''}
+</div></div>`).join('') || '<div style="text-align:center;padding:30px;color:var(--text-dim);">No case studies yet. Start building! 🗂️</div>';
+            }
+            function openAddCase() {
+                openAddModal('Add Case Study', `
+<div class="ob-group"><label>Title</label><input type="text" id="case-title"></div>
+<div class="ob-group"><label>Problem</label><input type="text" id="case-problem"></div>
+<div class="ob-group"><label>Solution</label><input type="text" id="case-solution"></div>
+<div class="ob-group"><label>Metrics</label><input type="text" id="case-metrics"></div>
+<div class="ob-group"><label>Status</label><select id="case-status"><option>idea</option><option>drafting</option><option>done</option></select></div>
+<div class="ob-group"><label>Published Link</label><input type="url" id="case-link"></div>
+<button class="btn btn-primary btn-full" onclick="saveCase()">Save Case Study 💗</button>`);
+            }
+            function saveCase() {
+                const cases = LS('bharat_cases') || [];
+                cases.push({
+                    title: document.getElementById('case-title').value, problem: document.getElementById('case-problem').value,
+                    solution: document.getElementById('case-solution').value, metrics: document.getElementById('case-metrics').value,
+                    status: document.getElementById('case-status').value, link: document.getElementById('case-link').value, date: today()
+                });
+                SS('bharat_cases', cases); closeAddModal(); renderPortfolio(); showToast('Case study added! 🗂️✨');
+            }
+            function deleteCase(i) { const c = LS('bharat_cases') || []; c.splice(i, 1); SS('bharat_cases', c); renderPortfolio(); }
+
+            // ============ BLOG ============
+            function renderBlog() {
+                const posts = LS('bharat_posts') || [];
+                document.getElementById('blog-total').textContent = posts.length;
+                document.getElementById('blog-pub').textContent = posts.filter(p => p.status === 'published').length;
+                document.getElementById('blog-streak').textContent = calcStreak('bharat_blog_streak');
+                const weekPub = posts.filter(p => { const d = new Date(p.date); const w = new Date(); w.setDate(w.getDate() - 7); return p.status === 'published' && d >= w; }).length;
+                document.getElementById('blog-week-bar').style.width = Math.min(weekPub / 1 * 100, 100) + '%';
+                document.getElementById('blog-list').innerHTML = posts.map((p, i) =>
+                    `<div class="card"><div class="card-header"><div><div class="card-title">${p.title}</div>
+<div class="card-subtitle">${p.status} • ${p.topic || ''}</div></div>
+<span class="task-del" onclick="deletePost(${i})">×</span></div></div>`).join('');
+                document.getElementById('blog-ideas').innerHTML = BLOG_IDEAS.map(b =>
+                    `<div style="padding:6px 0;border-bottom:1px solid var(--card-border);font-size:12px;color:var(--text2);cursor:pointer;" onclick="this.style.opacity=0.4">${b}</div>`).join('');
+            }
+            function openAddBlog() {
+                openAddModal('New Blog Post', `
+<div class="ob-group"><label>Title</label><input type="text" id="blog-title"></div>
+<div class="ob-group"><label>Topic</label><input type="text" id="blog-topic"></div>
+<div class="ob-group"><label>Status</label><select id="blog-status"><option>idea</option><option>drafting</option><option>editing</option><option>published</option></select></div>
+<button class="btn btn-primary btn-full" onclick="saveBlog()">Save Post ✍️</button>`);
+            }
+            function saveBlog() {
+                const posts = LS('bharat_posts') || [];
+                const status = document.getElementById('blog-status').value;
+                posts.push({ title: document.getElementById('blog-title').value, topic: document.getElementById('blog-topic').value, status, date: today() });
+                SS('bharat_posts', posts); if (status === 'drafting' || status === 'editing') updateStreak('bharat_blog_streak');
+                closeAddModal(); renderBlog(); updateDashboard(); showToast('Blog post added! ✍️💗');
+            }
+            function deletePost(i) { const p = LS('bharat_posts') || []; p.splice(i, 1); SS('bharat_posts', p); renderBlog(); }
+
+            // ============ LINKEDIN ============
+            function renderLinkedIn() {
+                const li = LS('bharat_li_' + today()) || { dms: 0, comments: 0, posts: 0, connects: 0 };
+                document.getElementById('li-dms').textContent = li.dms || 0;
+                document.getElementById('li-comments').textContent = li.comments || 0;
+                document.getElementById('li-connects').textContent = li.connects || 0;
+                const weekConnects = getWeekLITotal('connects');
+                document.getElementById('li-week-bar').style.width = Math.min(weekConnects / 20 * 100, 100) + '%';
+                document.getElementById('dm-templates').innerHTML = DM_TEMPLATES.map(t =>
+                    `<div style="margin-bottom:12px;"><div style="font-size:12px;font-weight:600;color:var(--pink-400);margin-bottom:4px;">${t.title}</div>
+<div style="font-size:11px;color:var(--text2);background:var(--glass);padding:10px;border-radius:8px;line-height:1.6;cursor:pointer;" onclick="copyText(this.textContent)">${t.text}</div></div>`).join('');
+                renderLILog();
+            }
+            function logLI(type) {
+                const li = LS('bharat_li_' + today()) || { dms: 0, comments: 0, posts: 0, connects: 0 };
+                li[type + 's'] = (li[type + 's'] || 0) + 1;
+                SS('bharat_li_' + today(), li);
+                updateStreak('bharat_li_streak');
+                renderLinkedIn(); updateDashboard();
+                showToast('Logged! Keep that networking energy 🤝✨');
+            }
+            function getWeekLITotal(type) {
+                let total = 0; for (let i = 0; i < 7; i++) {
+                    const d = new Date(); d.setDate(d.getDate() - i);
+                    const key = 'bharat_li_' + d.toISOString().slice(0, 10);
+                    const data = LS(key) || {}; total += (data[type] || 0);
+                } return total;
+            }
+            function renderLILog() {
+                const li = LS('bharat_li_' + today()) || {};
+                document.getElementById('li-log').innerHTML = `<div style="font-size:12px;color:var(--text2);">
+Today: ${li.dms || 0} DMs • ${li.comments || 0} Comments • ${li.posts || 0} Posts • ${li.connects || 0} Connects</div>`;
+            }
+            function copyText(text) { navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard! 📋')); }
+
+            // ============ PM TOOLKIT ============
+            function renderToolkit() {
+                document.getElementById('pm-tip-text').textContent = getRandomItem(PM_TIPS);
+                const tools = [
+                    { icon: '📋', title: 'PRD Template', action: 'showPRD' },
+                    { icon: '📝', title: 'User Story Builder', action: 'showUserStory' },
+                    { icon: '📊', title: 'RICE Calculator', action: 'showRICE' },
+                    { icon: '🎯', title: 'OKR Tracker', action: 'showOKR' },
+                    { icon: '⭐', title: 'North Star Finder', action: 'showNorthStar' },
+                    { icon: '💼', title: 'JTBD Framework', action: 'showJTBD' },
+                    { icon: '🔍', title: 'Competitor Analysis', action: 'showCompetitor' },
+                    { icon: '🧪', title: 'Hypothesis Template', action: 'showHypothesis' },
+                    { icon: '🌳', title: 'Metrics Tree', action: 'showMetricsTree' }
+                ];
+                document.getElementById('toolkit-grid').innerHTML = tools.map(t =>
+                    `<div class="tracker-card" onclick="${t.action}()"><div class="tc-icon">${t.icon}</div><div class="tc-title">${t.title}</div></div>`).join('');
+                renderFlashcard();
+            }
+            function renderFlashcard() {
+                document.getElementById('fc-term').textContent = PM_FLASHCARDS[fcIndex].term;
+                document.getElementById('fc-def').textContent = PM_FLASHCARDS[fcIndex].def;
+                document.getElementById('fc-def').style.display = 'none';
+            }
+            function flipCard() { const d = document.getElementById('fc-def'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; }
+            function nextCard() { fcIndex = (fcIndex + 1) % PM_FLASHCARDS.length; renderFlashcard(); }
+            function prevCard() { fcIndex = (fcIndex - 1 + PM_FLASHCARDS.length) % PM_FLASHCARDS.length; renderFlashcard(); }
+
+            function showPRD() {
+                openAddModal('PRD Template 📋', `<div style="font-size:12px;color:var(--text2);line-height:2;">
+<div><strong>1. Problem Statement:</strong> What problem are we solving?</div>
+<div><strong>2. Goals & Success Metrics:</strong> How do we measure success?</div>
+<div><strong>3. User Personas:</strong> Who are we building for?</div>
+<div><strong>4. User Stories:</strong> As a [user], I want [action] so that [benefit]</div>
+<div><strong>5. Requirements:</strong> Must-have vs Nice-to-have</div>
+<div><strong>6. Design & UX:</strong> Wireframes, user flows</div>
+<div><strong>7. Technical Considerations:</strong> Tech constraints</div>
+<div><strong>8. Timeline & Milestones:</strong> Sprint plan</div>
+<div><strong>9. Risks & Mitigations:</strong> What could go wrong?</div>
+<div><strong>10. Launch Plan:</strong> Rollout strategy</div></div>`);
+            }
+            function showUserStory() {
+                openAddModal('User Story Builder 📝', `<div style="font-size:13px;color:var(--text2);line-height:1.8;">
+<p style="margin-bottom:12px;">As a <input type="text" placeholder="user type" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:120px;">,</p>
+<p style="margin-bottom:12px;">I want to <input type="text" placeholder="action/goal" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:200px;">,</p>
+<p>So that <input type="text" placeholder="benefit/value" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:200px;">.</p>
+<div style="margin-top:16px;padding:12px;background:var(--glass);border-radius:8px;">
+<strong>Acceptance Criteria:</strong><br>
+<textarea rows="3" placeholder="Given... When... Then..." style="width:100%;margin-top:6px;padding:8px;background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;color:var(--text);font-family:Poppins;font-size:12px;resize:vertical;"></textarea></div></div>`);
+            }
+            function showRICE() {
+                openAddModal('RICE Calculator 📊', `<div style="font-size:13px;color:var(--text2);">
+<div class="ob-group"><label>Reach (users/quarter)</label><input type="number" id="rice-r" placeholder="e.g. 1000"></div>
+<div class="ob-group"><label>Impact (0.25/0.5/1/2/3)</label><input type="number" id="rice-i" placeholder="e.g. 2" step="0.25"></div>
+<div class="ob-group"><label>Confidence (%)</label><input type="number" id="rice-c" placeholder="e.g. 80"></div>
+<div class="ob-group"><label>Effort (person-months)</label><input type="number" id="rice-e" placeholder="e.g. 3"></div>
+<button class="btn btn-primary btn-full" onclick="calcRICE()">Calculate RICE Score</button>
+<div id="rice-result" style="margin-top:12px;text-align:center;font-size:20px;font-weight:700;"></div></div>`);
+            }
+            function calcRICE() {
+                const r = parseFloat(document.getElementById('rice-r').value) || 0;
+                const i = parseFloat(document.getElementById('rice-i').value) || 0;
+                const c = parseFloat(document.getElementById('rice-c').value) || 0;
+                const e = parseFloat(document.getElementById('rice-e').value) || 1;
+                const score = Math.round((r * i * (c / 100)) / e);
+                document.getElementById('rice-result').innerHTML = `<span style="background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">RICE Score: ${score}</span>`;
+            }
+            function showOKR() {
+                openAddModal('OKR Tracker 🎯', `<div style="font-size:13px;color:var(--text2);">
+<div class="ob-group"><label>Objective</label><input type="text" placeholder="What do you want to achieve?"></div>
+<div class="ob-group"><label>Key Result 1</label><input type="text" placeholder="Measurable outcome"></div>
+<div class="ob-group"><label>Key Result 2</label><input type="text" placeholder="Measurable outcome"></div>
+<div class="ob-group"><label>Key Result 3</label><input type="text" placeholder="Measurable outcome"></div>
+<p style="margin-top:12px;font-size:11px;color:var(--text3);">Tip: Good KRs are specific, measurable, and time-bound!</p></div>`);
+            }
+            function showNorthStar() {
+                openAddModal('North Star Metric ⭐', `<div style="font-size:12px;color:var(--text2);line-height:1.8;">
+<p><strong>What is the one metric that best captures the core value your product delivers?</strong></p>
+<div class="ob-group" style="margin-top:12px;"><label>Product</label><input type="text" placeholder="e.g. Spotify"></div>
+<div class="ob-group"><label>North Star Metric</label><input type="text" placeholder="e.g. Time spent listening per user per day"></div>
+<div style="margin-top:12px;padding:12px;background:var(--glass);border-radius:8px;">
+<strong>Examples:</strong><br>• Airbnb: Nights booked<br>• Slack: Messages sent per team<br>• Netflix: Hours watched per subscriber</div></div>`);
+            }
+            function showJTBD() {
+                openAddModal('Jobs To Be Done 💼', `<div style="font-size:12px;color:var(--text2);line-height:1.8;">
+<p><strong>When</strong> <input type="text" placeholder="situation" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:150px;">,</p>
+<p><strong>I want to</strong> <input type="text" placeholder="motivation" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:150px;">,</p>
+<p><strong>So I can</strong> <input type="text" placeholder="expected outcome" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:150px;">.</p></div>`);
+            }
+            function showCompetitor() {
+                openAddModal('Competitor Analysis 🔍', `<div style="font-size:12px;color:var(--text2);overflow-x:auto;">
+<table style="width:100%;border-collapse:collapse;font-size:11px;"><thead><tr style="border-bottom:2px solid var(--card-border);">
+<th style="padding:8px;text-align:left;">Feature</th><th style="padding:8px;">You</th><th style="padding:8px;">Comp 1</th><th style="padding:8px;">Comp 2</th></tr></thead>
+<tbody><tr style="border-bottom:1px solid var(--card-border);"><td style="padding:8px;">Pricing</td><td style="padding:8px;text-align:center;">-</td><td style="padding:8px;text-align:center;">-</td><td style="padding:8px;text-align:center;">-</td></tr>
+<tr style="border-bottom:1px solid var(--card-border);"><td style="padding:8px;">UX Quality</td><td style="padding:8px;text-align:center;">-</td><td style="padding:8px;text-align:center;">-</td><td style="padding:8px;text-align:center;">-</td></tr>
+<tr style="border-bottom:1px solid var(--card-border);"><td style="padding:8px;">Key Feature</td><td style="padding:8px;text-align:center;">-</td><td style="padding:8px;text-align:center;">-</td><td style="padding:8px;text-align:center;">-</td></tr>
+<tr><td style="padding:8px;">Market Share</td><td style="padding:8px;text-align:center;">-</td><td style="padding:8px;text-align:center;">-</td><td style="padding:8px;text-align:center;">-</td></tr></tbody></table></div>`);
+            }
+            function showHypothesis() {
+                openAddModal('Hypothesis Template 🧪', `<div style="font-size:13px;color:var(--text2);line-height:1.8;">
+<p><strong>We believe that</strong> <input type="text" placeholder="change" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:100%;margin:4px 0;"></p>
+<p><strong>For</strong> <input type="text" placeholder="users" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:100%;margin:4px 0;"></p>
+<p><strong>Will achieve</strong> <input type="text" placeholder="outcome" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:100%;margin:4px 0;"></p>
+<p><strong>We'll know this when</strong> <input type="text" placeholder="metric" style="background:var(--glass2);border:1px solid var(--card-border);border-radius:6px;padding:4px 8px;color:var(--text);font-family:Poppins;width:100%;margin:4px 0;"></p></div>`);
+            }
+            function showMetricsTree() {
+                openAddModal('Metrics Tree 🌳', `<div style="font-size:12px;color:var(--text2);line-height:1.8;">
+<div style="text-align:center;padding:12px;background:var(--glass);border-radius:8px;margin-bottom:8px;">
+<strong style="font-size:14px;">North Star Metric</strong><br><span style="font-size:11px;">↓ breaks down into ↓</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+<div style="padding:10px;background:var(--glass);border-radius:8px;text-align:center;"><strong>Acquisition</strong><br><span style="font-size:10px;">New users, signups</span></div>
+<div style="padding:10px;background:var(--glass);border-radius:8px;text-align:center;"><strong>Activation</strong><br><span style="font-size:10px;">First value moment</span></div>
+<div style="padding:10px;background:var(--glass);border-radius:8px;text-align:center;"><strong>Retention</strong><br><span style="font-size:10px;">D1, D7, D30</span></div>
+<div style="padding:10px;background:var(--glass);border-radius:8px;text-align:center;"><strong>Revenue</strong><br><span style="font-size:10px;">ARPU, LTV, CAC</span></div>
+</div></div>`);
+            }
+
+            // ============ LEARNING ============
+            function renderLearning() {
+                const items = LS('bharat_learning') || [];
+                document.getElementById('learning-list').innerHTML = items.map((l, i) =>
+                    `<div class="card"><div class="card-header"><div><div class="card-title">${l.title}</div>
+<div class="card-subtitle">${l.type} • ${l.status}</div></div>
+<span class="task-del" onclick="deleteLearning(${i})">×</span></div>
+${l.takeaway ? `<div style="font-size:12px;color:var(--text2);">💡 ${l.takeaway}</div>` : ''}</div>`).join('') ||
+                    '<div style="text-align:center;padding:30px;color:var(--text-dim);">No entries yet. Start learning! 📚</div>';
+                renderSkillRadar();
+            }
+            function openAddLearning() {
+                openAddModal('Add Learning Entry 📚', `
+<div class="ob-group"><label>Title</label><input type="text" id="learn-title"></div>
+<div class="ob-group"><label>Type</label><select id="learn-type"><option>Book</option><option>Course</option><option>YouTube</option><option>Podcast</option><option>Article</option></select></div>
+<div class="ob-group"><label>Status</label><select id="learn-status"><option>Not Started</option><option>In Progress</option><option>Completed</option></select></div>
+<div class="ob-group"><label>Key Takeaway</label><input type="text" id="learn-takeaway"></div>
+<button class="btn btn-primary btn-full" onclick="saveLearning()">Save Entry 📚</button>`);
+            }
+            function saveLearning() {
+                const items = LS('bharat_learning') || [];
+                items.push({
+                    title: document.getElementById('learn-title').value, type: document.getElementById('learn-type').value,
+                    status: document.getElementById('learn-status').value, takeaway: document.getElementById('learn-takeaway').value, date: today()
+                });
+                SS('bharat_learning', items); closeAddModal(); renderLearning(); showToast('Learning logged! 📚✨');
+            }
+            function deleteLearning(i) { const l = LS('bharat_learning') || []; l.splice(i, 1); SS('bharat_learning', l); renderLearning(); }
+            function renderSkillRadar() {
+                const skills = LS('bharat_skills') || [5, 5, 5, 5, 5, 5];
+                const canvas = document.getElementById('skill-radar');
+                if (!canvas) return; const ctx = canvas.getContext('2d');
+                const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, r = 100;
+                ctx.clearRect(0, 0, w, h);
+                // Draw grid
+                for (let lvl = 2; lvl <= 10; lvl += 2) {
+                    ctx.beginPath();
+                    for (let i = 0; i < 6; i++) {
+                        const angle = (Math.PI * 2 / 6) * i - Math.PI / 2;
+                        const x = cx + Math.cos(angle) * (r * lvl / 10);
+                        const y = cy + Math.sin(angle) * (r * lvl / 10);
+                        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                    } ctx.closePath(); ctx.strokeStyle = 'rgba(236,72,153,0.15)'; ctx.stroke();
+                }
+                // Draw data
+                ctx.beginPath();
+                for (let i = 0; i < 6; i++) {
+                    const angle = (Math.PI * 2 / 6) * i - Math.PI / 2;
+                    const x = cx + Math.cos(angle) * (r * skills[i] / 10);
+                    const y = cy + Math.sin(angle) * (r * skills[i] / 10);
+                    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                } ctx.closePath(); ctx.fillStyle = 'rgba(236,72,153,0.2)'; ctx.fill(); ctx.strokeStyle = '#ec4899'; ctx.lineWidth = 2; ctx.stroke();
+                // Labels
+                for (let i = 0; i < 6; i++) {
+                    const angle = (Math.PI * 2 / 6) * i - Math.PI / 2;
+                    const x = cx + Math.cos(angle) * (r + 20);
+                    const y = cy + Math.sin(angle) * (r + 20);
+                    ctx.fillStyle = '#f9a8d4'; ctx.font = '10px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText(SKILLS_LABELS[i] + ' (' + skills[i] + ')', x, y);
+                }
+                // Sliders
+                document.getElementById('skill-sliders').innerHTML = SKILLS_LABELS.map((s, i) =>
+                    `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+<span style="font-size:11px;color:var(--text2);min-width:90px;">${s}</span>
+<input type="range" min="1" max="10" value="${skills[i]}" style="flex:1;accent-color:#ec4899;" onchange="updateSkill(${i},this.value)">
+<span style="font-size:11px;font-weight:600;color:var(--pink-400);min-width:20px;">${skills[i]}</span></div>`).join('');
+            }
+            function updateSkill(i, v) { const s = LS('bharat_skills') || [5, 5, 5, 5, 5, 5]; s[i] = parseInt(v); SS('bharat_skills', s); renderSkillRadar(); }
+
+            // ============ HEALTH ============
+            function renderHealth() {
+                renderWater(); renderMood(); renderWorkout();
+            }
+            function renderWater() {
+                const count = LS('bharat_water_' + today()) || 0;
+                document.getElementById('water-glasses').innerHTML = '';
+                for (let i = 0; i < 8; i++) {
+                    const g = document.createElement('div'); g.className = 'water-glass' + (i < count ? ' filled' : '');
+                    g.textContent = '💧'; g.style.fontSize = '14px'; g.style.paddingBottom = '4px';
+                    g.onclick = () => {
+                        SS('bharat_water_' + today(), i + 1); renderWater(); updateDashboard();
+                        if (i + 1 >= 8) showToast('8 glasses! Hydration queen! 💧👑');
+                    };
+                    document.getElementById('water-glasses').appendChild(g);
+                }
+            }
+            function renderMood() {
+                const moods = ['😊', '😐', '😢', '😤', '😴', '🥰', '💪', '😰'];
+                const todayMood = LS('bharat_mood_' + today());
+                document.getElementById('mood-row').innerHTML = moods.map(m =>
+                    `<div class="mood-btn ${todayMood === m ? 'selected' : ''}" onclick="setMood('${m}')">${m}</div>`).join('');
+            }
+            function setMood(m) { SS('bharat_mood_' + today(), m); renderMood(); showToast('Mood logged! 💗'); }
+            function renderWorkout() {
+                document.getElementById('workout-suggestion').textContent = WORKOUTS[new Date().getDay() % WORKOUTS.length];
+            }
+            function completeWorkout() { showToast('Workout done! You\'re a queen! 🏋️💗'); celebrate('Workout complete!'); }
+            function logSleep() {
+                const bed = document.getElementById('h-bed').value; const wake = document.getElementById('h-wake').value;
+                if (!bed || !wake) { showToast('Set both times!'); return; }
+                SS('bharat_sleep_' + today(), { bed, wake }); showToast('Sleep logged! 😴💗');
+            }
+            function togglePeriod() {
+                const toggle = document.getElementById('period-toggle'); toggle.classList.toggle('on');
+                document.getElementById('period-area').style.display = toggle.classList.contains('on') ? 'block' : 'none';
+            }
+            function logPeriod() {
+                const date = document.getElementById('period-date').value; if (!date) { showToast('Select a date!'); return; }
+                const periods = LS('bharat_periods') || []; periods.push(date); SS('bharat_periods', periods);
+                const last = new Date(date); const next = new Date(last); next.setDate(next.getDate() + 28);
+                document.getElementById('period-info').textContent = `Last: ${date} • Next (est.): ${next.toISOString().slice(0, 10)}`;
+                showToast('Logged! 🩸');
+            }
+
+            // ============ VOICE ============
+            let voiceRecognition = null;
+            function toggleVoice() {
+                if (voiceRecognition) {
+                    voiceRecognition.stop(); voiceRecognition = null; document.getElementById('voice-fab').classList.remove('listening');
+                    document.getElementById('voice-modal').classList.remove('show'); return;
+                }
+                if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) { alert('Speech not supported'); return; }
+                const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                voiceRecognition = new SR(); voiceRecognition.continuous = false; voiceRecognition.interimResults = true; voiceRecognition.lang = 'en-IN';
+                document.getElementById('voice-fab').classList.add('listening');
+                document.getElementById('voice-modal').classList.add('show');
+                document.getElementById('voice-result').textContent = 'Listening...';
+                voiceRecognition.onresult = e => {
+                    const transcript = Array.from(e.results).map(r => r[0].transcript).join('').toLowerCase();
+                    document.getElementById('voice-result').textContent = transcript;
+                    if (e.results[0].isFinal) processVoiceCommand(transcript);
+                };
+                voiceRecognition.onend = () => {
+                    voiceRecognition = null; document.getElementById('voice-fab').classList.remove('listening');
+                    setTimeout(() => document.getElementById('voice-modal').classList.remove('show'), 1500);
+                };
+                voiceRecognition.start();
+            }
+            function closeVoice() { if (voiceRecognition) { voiceRecognition.stop(); } document.getElementById('voice-modal').classList.remove('show'); }
+            function processVoiceCommand(cmd) {
+                if (cmd.includes('add task')) {
+                    const task = cmd.replace('add task', '').trim();
+                    if (task) {
+                        const tasks = LS('bharat_tasks') || []; tasks.push({ text: task, cat: 'Personal', done: false, date: today(), priority: false, created: Date.now() });
+                        SS('bharat_tasks', tasks); renderTasks(); updateDashboard(); speak('Task added: ' + task); showToast('Task added via voice! 🎙️');
+                    }
+                } else if (cmd.includes('mark') && cmd.includes('done')) {
+                    const taskName = cmd.replace(/mark|done/g, '').trim();
+                    const tasks = LS('bharat_tasks') || []; const idx = tasks.findIndex(t => t.text.toLowerCase().includes(taskName));
+                    if (idx > -1) { tasks[idx].done = true; SS('bharat_tasks', tasks); renderTasks(); updateDashboard(); speak('Done!'); showToast('Task completed! ✅'); }
+                } else if (cmd.includes('start journal')) {
+                    showSection('journal'); speak('Opening your journal, babe!');
+                } else if (cmd.includes('motivate me')) {
+                    const q = getRandomItem(BHARATMSGS); speak(q); showToast(q);
+                } else if (cmd.includes('what\'s next') || cmd.includes('whats next')) {
+                    const sched = LS('bharat_schedule') || SCHEDULE_DEFAULT; const nowMin = now().getHours() * 60 + now().getMinutes();
+                    const next = sched.find(s => timeToMin(s.t) > nowMin) || sched[0]; speak('Next up: ' + next.title);
+                } else if (cmd.includes('start timer')) {
+                    const mins = parseInt(cmd.match(/\d+/)); if (mins) { startCountdown(mins); speak('Timer set for ' + mins + ' minutes'); }
+                } else { speak("I didn't catch that, babe. Try again!"); }
+            }
+            function speak(text) {
+                if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(text); u.rate = 1; u.pitch = 1.1; u.lang = 'en-IN'; speechSynthesis.speak(u); }
+            }
+            function startCountdown(mins) {
+                let secs = mins * 60;
+                const timer = setInterval(() => {
+                    secs--; if (secs <= 0) {
+                        clearInterval(timer); sendNotif('Bharat 🌸', 'Timer done! ⏰');
+                        showToast('Timer complete! ⏰'); speak('Times up, babe!');
+                    }
+                }, 1000);
+                showToast(`Timer started: ${mins} min ⏱️`);
+            }
+
+            // ============ EMAIL ============
+            function emailMyDay() {
+                if (!user || !user.email) { showToast('Set your email in settings first!'); return; }
+                const entries = LS('bharat_journal_entries') || {}; const j = entries[today()] || {};
+                const tasks = LS('bharat_tasks') || []; const todayTasks = tasks.filter(t => t.date === today());
+                const done = todayTasks.filter(t => t.done).length;
+                const water = LS('bharat_water_' + today()) || 0;
+                const mood = LS('bharat_mood_' + today()) || '😊';
+                const sub = encodeURIComponent('Bharat Daily Summary — ' + today());
+                const body = encodeURIComponent(
+                    `🌸 BHARAT DAILY SUMMARY — ${today()}\n\n` +
+                    `Hey ${user.name}! Here's your day:\n\n` +
+                    `📓 JOURNAL\n` +
+                    `Goals: ${j.goals || 'Not set'}\n` +
+                    `Grateful: ${j.grateful || 'Not set'}\n` +
+                    `PM Insight: ${j.insight || 'Not set'}\n` +
+                    `Productivity: ${j.rating || '-'}/10\n\n` +
+                    `✅ TASKS: ${done}/${todayTasks.length} completed\n` +
+                    todayTasks.map(t => `${t.done ? '✓' : '○'} ${t.text}`).join('\n') + '\n\n' +
+                    `💧 Water: ${water}/8 glasses\n` +
+                    `😊 Mood: ${mood}\n\n` +
+                    `Keep going, queen! 💗 — Bharat`
+                );
+                window.location.href = `mailto:${user.email}?subject=${sub}&body=${body}`;
+                showToast('Opening email client! 📧');
+            }
+
+            // ============ BOOT ============
+            document.addEventListener('DOMContentLoaded', () => {
+                if (user) {
+                    document.getElementById('onboarding').classList.add('hidden');
+                    document.getElementById('app').style.display = 'flex';
+                    initApp();
+                    if ('Notification' in window) notifPermission = Notification.permission === 'granted';
+                }
+                document.getElementById('task-input').addEventListener('keypress', e => { if (e.key === 'Enter') addTask(); });
+            });
+        </script>
+    </div><!-- /app -->
+</body>
+
+</html>
