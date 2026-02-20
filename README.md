@@ -1,8 +1,8 @@
-# 🌸 Bharat — Your AI Best Friend & Career Coach
+# 🌸 Your AI Best Friend & Career Coach
 
-**Bharat** is an AI-powered personal assistant web app built for early-career women grinding their way into Product Management. She's your accountability partner, hype girl, career coach, and daily structure — all in one beautiful pink-themed app.
+**B** is an AI-powered personal assistant web app built for early-career women grinding their way into Product Management. She's your accountability partner, hype girl, career coach, and daily structure — all in one beautiful pink-themed app.
 
-> *"Chalo babes, let's go! Today is YOUR day to shine!"* — Bharat 💅
+> *"Chalo babes, let's go! Today is YOUR day to shine!"*  💅
 
 ![Made with Love](https://img.shields.io/badge/Made%20with-💗-ff69b4)
 ![Single File](https://img.shields.io/badge/Single%20File-HTML-ec4899)
@@ -14,7 +14,7 @@
 - Live clock with next task countdown
 - Daily streaks (Journal / Blog / Interview / Networking)
 - Progress rings for Tasks, Hydration, Learning & Networking
-- Bharat's motivational message of the moment
+- B's motivational message of the moment
 - Today's Top 3 pinned priorities
 
 ### ⏰ Hyper Micro-Managed Schedule
@@ -105,7 +105,7 @@
 
 1. Clone the repo:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/bharat.git
+   git clone https://github.com/YOUR_USERNAME/mine.git
    ```
 2. Open `index.html` in your browser (Chrome recommended for voice features)
 3. Complete the onboarding flow
@@ -124,8 +124,9 @@
 
 ## 💗 Built With Love
 
-Built for every woman chasing her PM dream. Bharat believes in you. 🌸
+Built for every woman chasing her PM dream. B believes in you. 🌸
 
 ---
 
 *"PM queens don't wait for opportunities — they CREATE them."* ✨
+
